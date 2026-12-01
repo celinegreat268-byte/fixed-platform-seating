@@ -2401,7 +2401,7 @@ table td{color:#344247!important}
   <div class="panel">
    <div class="toolbar">
     <div class="field" style="display:none!important" aria-hidden="true"><label>Work date</label><input id="workDate" type="date" tabindex="-1"></div>
-    <div class="field"><label>Shift</label><select id="workShift"><option>Morning</option><option>Night</option></select></div>
+    <div class="field"><label>Shift</label><select id="workShift"><option value="Pagi">Morning</option><option value="Malam">Night</option></select></div>
     <button id="reloadBtn" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Refresh data</button><button id="saveWholeLayoutBtn" type="button" class="primary">Save layout</button><button id="printBtn" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Print layout</button>
     <button id="editSeatPlatformsBtn" type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Edit platform</button>
     <button id="saveSeatPlatformsBtn" type="button" disabled style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Done Editing &amp; Save</button>
@@ -2568,7 +2568,7 @@ Taylor"></textarea>
  <section id="dashboardPanel" class="tab-panel hidden">
   <div class="panel">
    <h2>Attendance dashboard — <span id="dashFloorLabel">Floor 9</span></h2>
-   <div class="toolbar"><div class="field"><label>Tanggal</label><input id="dashDate" type="date"></div><div class="field"><label>Shift</label><select id="dashShift"><option>Morning</option><option>Night</option></select></div><button id="dashRefresh" class="primary">Show summary</button></div>
+   <div class="toolbar"><div class="field"><label>Tanggal</label><input id="dashDate" type="date"></div><div class="field"><label>Shift</label><select id="dashShift"><option value="Pagi">Morning</option><option value="Malam">Night</option></select></div><button id="dashRefresh" class="primary">Show summary</button></div>
    <div class="stats">
     <div class="stat"><small>Total seats</small><b id="dashTotalSeats">240</b></div><div class="stat"><small>Total present</small><b id="dashPresent">0</b></div>
     <div class="stat"><small>Unassigned</small><b id="dashEmpty">240</b></div><div class="stat"><small>Attendance rate</small><b id="dashPercent">0%</b></div>
@@ -2629,7 +2629,7 @@ const today=()=>new Date().toLocaleDateString("en-CA");
 const HARMONY_FIXED_LAYOUT_DATE="1900-01-02";
 $("workDate").value=HARMONY_FIXED_LAYOUT_DATE;$("dashDate").value=today();
 const FLOOR8_DEFAULT={depthRows:5,leftTables:1,rightTables:1,seatsPerFace:3};
-const FLOOR8_META_DATE="1900-01-01", FLOOR8_META_SHIFT="Morning", FLOOR8_META_CODE="__FLOOR8_LAYOUT_CONFIG_V1__";
+const FLOOR8_META_DATE="1900-01-01", FLOOR8_META_SHIFT="Pagi", FLOOR8_META_CODE="__FLOOR8_LAYOUT_CONFIG_V1__";
 let floor8Config={...FLOOR8_DEFAULT};
 let floor8SavedConfig={...FLOOR8_DEFAULT};
 let activeFloor=(localStorage.getItem("fps_active_floor_v1")==="8")?"8":"9";
