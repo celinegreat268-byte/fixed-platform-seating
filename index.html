@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,7 @@ label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.muted{font
 .layout-scroll{overflow-x:auto;padding:0 0 12px;max-width:100%;overscroll-behavior-x:contain}
 .seat .seat-platform-input{display:block;width:100%;min-width:0;height:40px;border:1px solid #cbd6e2;border-radius:8px;padding:8px 9px;background:#fff;color:#17212b;font:700 12px/1.3 Inter,Arial,sans-serif;text-align:center;box-shadow:none}
 .seat .seat-platform-input:disabled{opacity:1;background:#f8fafc;color:#52677f}
-/* Meja dan kursi diperlebar agar nama karyawan serta nama platform terbaca. */
+/* Desk dan kursi diperlebar agar nama karyawan serta nama platform terbaca. */
 .layout-wrap{display:grid;grid-template-columns:minmax(1610px,1.5fr) minmax(1110px,1fr);gap:18px;min-width:2740px;align-items:start}
 .side-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;min-width:0}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.side-head h3{margin:0;font-size:16px}
 .row-seats{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;margin:12px 0}.row-label{display:grid;place-items:center;background:#eaf0f6;border-radius:8px;font-weight:800;font-size:11px;text-align:center}
@@ -39,7 +39,7 @@ label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.muted{font
 .seat-head{display:flex;justify-content:space-between;gap:5px;font-size:11px;font-weight:800;color:#52677f}.seat textarea{display:block;width:100%;min-width:0;max-width:100%;min-height:48px;max-height:100px;resize:vertical;border:1px solid #cbd6e2;border-radius:8px;padding:9px 8px;background:#fff;color:#17212b;font:12px/1.3 Inter,Arial,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}
 .seat .seat-platform{font-size:12px;font-weight:800;color:#315477;overflow-wrap:anywhere;word-break:break-word;line-height:1.3;min-height:36px;padding:6px 7px;border-radius:6px;background:#f1f5f9}
 .seat.occupied:not(.platform-jinx):not(.platform-vega):not(.platform-zane){border:2px solid #22a06b;background:#f5fff8}
-/* Warna otomatis mengikuti nama platform yang diketik. */
+/* Color otomatis mengikuti nama platform yang diketik. */
 .seat.platform-jinx{border:2px solid #dc2626;background:#fff5f5}
 .seat.platform-jinx .seat-platform{color:#b91c1c;background:#fee2e2}
 .seat.platform-jinx textarea[data-field="platform"]{border-color:#fca5a5}
@@ -152,7 +152,7 @@ label{font-weight:800;color:#354c60}
   align-items:stretch;
 }
 .layout-wrap::before{
-  content:'LORONG';
+  content:'AISLE';
   grid-column:2;
   grid-row:1;
   display:flex;
@@ -302,7 +302,7 @@ label,.entry-mode strong{color:#70485e;font-weight:800}
 /* The floor plan remains wide and scrolls horizontally instead of squeezing each chair. */
 .layout-scroll{width:100%;max-width:100%;overflow-x:auto!important;overflow-y:hidden!important;padding:0 0 14px;overscroll-behavior-x:contain}
 .layout-wrap{display:grid!important;grid-template-columns:1880px 52px 1280px!important;gap:14px!important;width:3240px!important;min-width:3240px!important;align-items:stretch}
-.layout-wrap::before{display:flex!important;content:'LORONG';grid-column:2;grid-row:1;align-items:center;justify-content:center;min-height:100%;border:1px solid #ead5de;border-radius:12px;background:linear-gradient(180deg,#f6e5ec 0%,#fff7f4 100%);color:#9b7185;font-size:10px;font-weight:900;letter-spacing:1.3px;writing-mode:vertical-rl}
+.layout-wrap::before{display:flex!important;content:'AISLE';grid-column:2;grid-row:1;align-items:center;justify-content:center;min-height:100%;border:1px solid #ead5de;border-radius:12px;background:linear-gradient(180deg,#f6e5ec 0%,#fff7f4 100%);color:#9b7185;font-size:10px;font-weight:900;letter-spacing:1.3px;writing-mode:vertical-rl}
 .layout-wrap>.side-card:first-child{grid-column:1!important;grid-row:1!important}
 .layout-wrap>.side-card:last-child{grid-column:3!important;grid-row:1!important}
 .side-card{min-width:0;padding:14px;border:1px solid #ead6df;border-radius:13px;background:linear-gradient(180deg,#fff 0%,#fff9fb 100%);box-shadow:0 3px 12px rgba(122,75,98,.055)}
@@ -2159,7 +2159,7 @@ button.danger{background:#f8e9eb!important;color:#963d4b!important;border-color:
 <style id="seat-header-cleanup-pc-icons">
 /* Requested seating-label cleanup: hide the small K/R and PC numbering row. */
 #appScreen .seat-head{display:none!important}
-/* Replace BARIS ATAS / BARIS BAWAH captions with a clear desktop-PC symbol. */
+/* Replace TOP ROW / BOTTOM ROW captions with a clear desktop-PC symbol. */
 #appScreen .face-label{font-size:0!important;line-height:1!important;margin:6px 0!important;color:inherit!important}
 #appScreen .face-label::before{content:"🖥️";display:inline-block;font-family:Arial,sans-serif;font-size:20px;line-height:1.1;vertical-align:middle}
 </style>
@@ -2374,8 +2374,8 @@ table td{color:#344247!important}
 
 <section id="loginScreen" class="login-wrap">
  <div class="panel">
-  <h2>Login team</h2>
-  <p class="muted">Masuk menggunakan akun masing-masing. Akun dibuat oleh administrator.</p>
+  <h2>Team Login</h2>
+  <p class="muted">Sign in using your own account. Accounts are created by the administrator.</p>
   <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="nama@company.com"></div>
   <div class="field" style="margin-top:12px"><label>Password</label><input id="loginPassword" type="password" placeholder="Password"></div>
   <button id="loginBtn" class="primary" style="width:100%;margin-top:15px">Login</button>
@@ -2392,89 +2392,89 @@ table td{color:#344247!important}
   <button data-tab="userHelpPanel">User & access</button>
  </div>
  <div class="panel floor-switcher no-print">
-  <div class="field"><label for="activeFloorSelect">Pilih lantai</label><select id="activeFloorSelect"><option value="9">Lantai 9 · Operasional · 240 kursi</option><option value="8">Lantai 8 · Perencanaan · denah fleksibel</option></select></div>
-  <div class="floor-switcher-copy"><div id="activeFloorLabel" class="floor-active-label">Lantai 9 · Operasional</div><div id="activeFloorDescription" class="muted">Denah tetap 240 kursi. Data Lantai 9 tidak berubah saat kamu membuka Lantai 8.</div></div>
-  <span id="floorModeBadge" class="floor-mode-badge">OPERASIONAL</span>
+  <div class="field"><label for="activeFloorSelect">Select floor</label><select id="activeFloorSelect"><option value="9">Floor 9 · Operations · 240 seats</option><option value="8">Floor 8 · Planning · flexible layout</option></select></div>
+  <div class="floor-switcher-copy"><div id="activeFloorLabel" class="floor-active-label">Floor 9 · Operations</div><div id="activeFloorDescription" class="muted">Fixed layout with 240 seats. Floor 9 data remains unchanged when you open Floor 8.</div></div>
+  <span id="floorModeBadge" class="floor-mode-badge">OPERATIONS</span>
  </div>
 
  <section id="seatingPanel" class="tab-panel">
   <div class="panel">
    <div class="toolbar">
-    <div class="field" style="display:none!important" aria-hidden="true"><label>Tanggal kerja</label><input id="workDate" type="date" tabindex="-1"></div>
-    <div class="field"><label>Shift</label><select id="workShift"><option>Pagi</option><option>Malam</option></select></div>
-    <button id="reloadBtn" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Refresh data</button><button id="saveWholeLayoutBtn" type="button" class="primary">Simpan denah</button><button id="printBtn" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Print denah</button>
+    <div class="field" style="display:none!important" aria-hidden="true"><label>Work date</label><input id="workDate" type="date" tabindex="-1"></div>
+    <div class="field"><label>Shift</label><select id="workShift"><option>Morning</option><option>Night</option></select></div>
+    <button id="reloadBtn" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Refresh data</button><button id="saveWholeLayoutBtn" type="button" class="primary">Save layout</button><button id="printBtn" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Print layout</button>
     <button id="editSeatPlatformsBtn" type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Edit platform</button>
-    <button id="saveSeatPlatformsBtn" type="button" disabled style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Done Edit &amp; Simpan</button>
-    <button id="savePdfBtn" type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Simpan PDF</button>
-    <span id="saveStatus" class="muted">Belum tersinkron</span>
+    <button id="saveSeatPlatformsBtn" type="button" disabled style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Done Editing &amp; Save</button>
+    <button id="savePdfBtn" type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Save PDF</button>
+    <span id="saveStatus" class="muted">Not synced yet</span>
    </div>
    <div class="stats">
-    <div class="stat"><small id="totalCapacityLabel">Total kapasitas — Lantai 9</small><b id="totalCapacity">240</b></div>
-    <div class="stat"><small id="presentCountLabel">Hadir / nama terisi — Lantai 9</small><b id="presentCount">0</b></div>
-    <div class="stat"><small id="emptyCountLabel">Kursi kosong — Lantai 9</small><b id="emptyCount">240</b></div>
-    <div class="stat"><small id="platformCountLabel">Platform terisi — Lantai 9</small><b id="platformCount">0</b></div>
-    <div class="stat"><small id="platformKindsLabel">Platform berbeda — Lantai 9</small><b id="platformKinds">0</b></div>
+    <div class="stat"><small id="totalCapacityLabel">Total capacity — Floor 9</small><b id="totalCapacity">240</b></div>
+    <div class="stat"><small id="presentCountLabel">Present / assigned names — Floor 9</small><b id="presentCount">0</b></div>
+    <div class="stat"><small id="emptyCountLabel">Empty seats — Floor 9</small><b id="emptyCount">240</b></div>
+    <div class="stat"><small id="platformCountLabel">Assigned platforms — Floor 9</small><b id="platformCount">0</b></div>
+    <div class="stat"><small id="platformKindsLabel">Different platforms — Floor 9</small><b id="platformKinds">0</b></div>
    </div>
-   <p id="floorAttendanceHint" class="muted">Lantai 9 · Operasional: isi nama karyawan pada kursi yang tersedia. Nama yang terisi otomatis dihitung sebagai hadir untuk tanggal dan shift yang dipilih.</p>
-   <p id="floorCarryForwardHint" class="muted" style="margin-top:6px"><b>Salin denah harian — Lantai 9:</b> Jika tanggal dan shift yang dipilih belum memiliki data, aplikasi akan menyalin nama, platform, dan posisi kursi dari tanggal kalender sebelumnya pada shift yang sama di lantai yang sama. Data Lantai 8 dan Lantai 9 tetap dipisahkan.</p>
+   <p id="floorAttendanceHint" class="muted">Floor 9 · Operations: enter employee names in available seats. Any entered name is automatically counted as present for the selected date and shift.</p>
+   <p id="floorCarryForwardHint" class="muted" style="margin-top:6px"><b>Copy daily layout — Floor 9:</b> If the selected date and shift have no data, the app will copy names, platforms, and seat positions from the previous calendar date for the same shift and floor. Floor 8 and Floor 9 data remain separate.</p>
    <div id="floor8Planner" class="floor8-planner hidden no-print">
-    <div class="toolbar" style="justify-content:space-between;align-items:center"><div><div class="floor8-planning-tag">Planning · Belum final</div><h3>Atur pemetaan meja — Lantai 8</h3><p class="muted" style="margin:0">Masukkan ukuran sementara. Denah akan dibuat otomatis dan bisa diubah lagi ketika ukuran lantai sudah pasti.</p></div><span class="status">Konfigurasi fleksibel</span></div>
+    <div class="toolbar" style="justify-content:space-between;align-items:center"><div><div class="floor8-planning-tag">Planning · Not final</div><h3>Configure desk layout — Floor 8</h3><p class="muted" style="margin:0">Enter temporary dimensions. The layout will be generated automatically and can be adjusted once the floor dimensions are confirmed.</p></div><span class="status">Flexible configuration</span></div>
     <div class="floor8-config-grid">
-     <div class="field"><label for="f8DepthRows">Baris ke belakang</label><input id="f8DepthRows" type="number" min="1" max="30" step="1" value="5"></div>
-     <div class="field"><label for="f8LeftTables">Meja berjajar — Sisi Kiri</label><input id="f8LeftTables" type="number" min="1" max="10" step="1" value="1"></div>
-     <div class="field"><label for="f8RightTables">Meja berjajar — Sisi Kanan</label><input id="f8RightTables" type="number" min="1" max="10" step="1" value="1"></div>
-     <div class="field"><label for="f8SeatsPerFace">Kursi per sisi meja (atas/bawah)</label><input id="f8SeatsPerFace" type="number" min="1" max="8" step="1" value="3"></div>
-     <div class="field"><label>Jumlah kursi per meja</label><input id="f8SeatsPerDeskTotal" value="6 kursi (otomatis)" readonly></div>
+     <div class="field"><label for="f8DepthRows">Rows deep</label><input id="f8DepthRows" type="number" min="1" max="30" step="1" value="5"></div>
+     <div class="field"><label for="f8LeftTables">Desks in a row — Left Side</label><input id="f8LeftTables" type="number" min="1" max="10" step="1" value="1"></div>
+     <div class="field"><label for="f8RightTables">Desks in a row — Right Side</label><input id="f8RightTables" type="number" min="1" max="10" step="1" value="1"></div>
+     <div class="field"><label for="f8SeatsPerFace">Seats per side of desk (top/bottom)</label><input id="f8SeatsPerFace" type="number" min="1" max="8" step="1" value="3"></div>
+     <div class="field"><label>Seats per desk</label><input id="f8SeatsPerDeskTotal" value="6 seats (automatic)" readonly></div>
     </div>
-    <div class="floor8-capacity"><span>Perkiraan total kapasitas Lantai 8:</span><b id="f8CapacityValue">150 kursi</b><span class="muted" id="f8CapacityBreakdown">Sisi kiri 90 · Sisi kanan 60</span></div>
-    <div class="floor8-plan-actions"><button id="previewFloor8Plan" type="button">Perbarui preview denah</button><button id="saveFloor8Plan" type="button" class="primary">Simpan denah Lantai 8</button><button id="resetFloor8Plan" type="button">Kembalikan contoh awal</button></div>
-    <p id="floor8PlanStatus" class="floor8-plan-status" aria-live="polite">Contoh awal: 1 meja sisi kiri + 1 meja sisi kanan (2 meja melintang), 5 baris ke belakang, 3 kursi atas dan 3 kursi bawah per meja.</p>
-    <p class="muted" style="margin:6px 0 0">Pengaturan denah Lantai 8 tersimpan online. Kursi Lantai 8 menggunakan kode tersendiri, sehingga tidak bercampur dengan 240 kursi Lantai 9.</p>
+    <div class="floor8-capacity"><span>Estimated total capacity — Floor 8:</span><b id="f8CapacityValue">150 seats</b><span class="muted" id="f8CapacityBreakdown">Left side 90 · Right side 60</span></div>
+    <div class="floor8-plan-actions"><button id="previewFloor8Plan" type="button">Update layout preview</button><button id="saveFloor8Plan" type="button" class="primary">Save Floor 8 layout</button><button id="resetFloor8Plan" type="button">Restore default example</button></div>
+    <p id="floor8PlanStatus" class="floor8-plan-status" aria-live="polite">Default example: 1 desk on the left + 1 desk on the right (2 desks across), 5 rows deep, 3 seats above and 3 seats below each desk.</p>
+    <p class="muted" style="margin:6px 0 0">Floor 8 layout settings are saved online. Floor 8 seats use separate codes, so they do not mix with the 240 seats on Floor 9.</p>
    </div>
    <div class="entry-mode no-print">
-    <strong style="font-size:13px">Cara memasukkan nama:</strong>
-    <button id="singleEntryMode" class="active" type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Satu per satu</button>
-    <button id="bulkEntryMode" type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Banyak sekaligus</button>
+    <strong style="font-size:13px">How to enter names:</strong>
+    <button id="singleEntryMode" class="active" type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">One by one</button>
+    <button id="bulkEntryMode" type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">Bulk entry</button>
    </div>
-   <div id="singleEntryHelp" class="muted" style="margin-top:8px">Mode satu per satu: klik kolom <b>Nama karyawan</b> pada kursi yang dipilih, lalu ketik nama seperti biasa.</div>
+   <div id="singleEntryHelp" class="muted" style="margin-top:8px">Single-entry mode: click the <b>Employee name</b> field on the selected seat, then type the name as usual.</div>
    <div id="bulkEntryBox" class="bulk-entry hidden no-print">
-    <h3 style="margin:0 0 6px">Pengisian nama dipisah berdasarkan sisi</h3>
-    <p class="muted" style="margin:0 0 12px">Gunakan kotak Sisi Kiri dan Sisi Kanan secara terpisah. Pilihan platform hanya mengambil kursi pada sisi yang dipilih, sehingga nama dari satu sisi tidak akan pernah masuk ke sisi lainnya.</p>
+    <h3 style="margin:0 0 6px">Name entry is separated by side</h3>
+    <p class="muted" style="margin:0 0 12px">Use the Left Side and Right Side boxes separately. Platform selection only uses seats on the selected side, so names from one side will never be entered on the other side.</p>
     <div class="bulk-side-grid">
      <section class="bulk-side-card bulk-side-left" aria-labelledby="bulkLeftTitle">
-      <div class="bulk-side-heading"><h4 id="bulkLeftTitle">SISI KIRI</h4><span id="bulkLeftMeta">144 kursi · 3 meja</span></div>
-      <p class="muted">Pengisian hanya untuk kursi di sisi kiri. Urutan mengikuti jalur zig-zag pada denah.</p>
-      <div class="bulk-side-platform"><label for="bulkTargetPlatformL">Platform di Sisi Kiri</label><select id="bulkTargetPlatformL"><option value="">Memuat platform sisi kiri...</option></select></div>
-      <label for="bulkEmployeeNamesL">Daftar nama karyawan — Sisi Kiri (satu nama per baris)</label>
+      <div class="bulk-side-heading"><h4 id="bulkLeftTitle">LEFT SIDE</h4><span id="bulkLeftMeta">144 seats · 3 meja</span></div>
+      <p class="muted">Entry applies only to seats on the left side. The order follows the zigzag path on the layout.</p>
+      <div class="bulk-side-platform"><label for="bulkTargetPlatformL">Platform on Left Side</label><select id="bulkTargetPlatformL"><option value="">Loading left-side platforms...</option></select></div>
+      <label for="bulkEmployeeNamesL">Employee name list — Left Side (one name per line)</label>
       <textarea id="bulkEmployeeNamesL" placeholder="Contoh:
 Valentine
 Jean
 Justin"></textarea>
       <div class="bulk-side-actions">
        <div class="bulk-side-file"><label for="bulkEmployeeFileL">Upload .txt / .csv</label><input id="bulkEmployeeFileL" type="file" accept=".txt,.csv,.tsv,text/plain,text/csv,text/tab-separated-values"></div>
-       <button id="previewBulkNamesL" type="button">Periksa daftar</button>
-       <button id="applyBulkNamesL" type="button" class="primary" disabled>Isi Sisi Kiri</button>
-       <button id="clearBulkNamesL" type="button">Bersihkan</button>
+       <button id="previewBulkNamesL" type="button">Review list</button>
+       <button id="applyBulkNamesL" type="button" class="primary" disabled>Fill Left Side</button>
+       <button id="clearBulkNamesL" type="button">Clear</button>
       </div>
-      <p id="bulkEmployeeSummaryL" class="bulk-summary" aria-live="polite">Pilih platform sisi kiri, lalu masukkan daftar nama.</p>
+      <p id="bulkEmployeeSummaryL" class="bulk-summary" aria-live="polite">Select a platform for the left side, then enter the name list.</p>
       <div id="bulkEmployeePreviewL" class="bulk-preview hidden" aria-live="polite"></div>
      </section>
      <section class="bulk-side-card bulk-side-right" aria-labelledby="bulkRightTitle">
-      <div class="bulk-side-heading"><h4 id="bulkRightTitle">SISI KANAN</h4><span id="bulkRightMeta">96 kursi · 2 meja</span></div>
-      <p class="muted">Pengisian hanya untuk kursi di sisi kanan. Nama tidak akan bercampur dengan sisi kiri.</p>
-      <div class="bulk-side-platform"><label for="bulkTargetPlatformR">Platform di Sisi Kanan</label><select id="bulkTargetPlatformR"><option value="">Memuat platform sisi kanan...</option></select></div>
-      <label for="bulkEmployeeNamesR">Daftar nama karyawan — Sisi Kanan (satu nama per baris)</label>
+      <div class="bulk-side-heading"><h4 id="bulkRightTitle">RIGHT SIDE</h4><span id="bulkRightMeta">96 seats · 2 meja</span></div>
+      <p class="muted">Entry applies only to seats on the right side. Names will not mix with the left side.</p>
+      <div class="bulk-side-platform"><label for="bulkTargetPlatformR">Platform on Right Side</label><select id="bulkTargetPlatformR"><option value="">Loading right-side platforms...</option></select></div>
+      <label for="bulkEmployeeNamesR">Employee name list — Right Side (one name per line)</label>
       <textarea id="bulkEmployeeNamesR" placeholder="Contoh:
 Alex
 Morgan
 Taylor"></textarea>
       <div class="bulk-side-actions">
        <div class="bulk-side-file"><label for="bulkEmployeeFileR">Upload .txt / .csv</label><input id="bulkEmployeeFileR" type="file" accept=".txt,.csv,.tsv,text/plain,text/csv,text/tab-separated-values"></div>
-       <button id="previewBulkNamesR" type="button">Periksa daftar</button>
-       <button id="applyBulkNamesR" type="button" class="primary" disabled>Isi Sisi Kanan</button>
-       <button id="clearBulkNamesR" type="button">Bersihkan</button>
+       <button id="previewBulkNamesR" type="button">Review list</button>
+       <button id="applyBulkNamesR" type="button" class="primary" disabled>Fill Right Side</button>
+       <button id="clearBulkNamesR" type="button">Clear</button>
       </div>
-      <p id="bulkEmployeeSummaryR" class="bulk-summary" aria-live="polite">Pilih platform sisi kanan, lalu masukkan daftar nama.</p>
+      <p id="bulkEmployeeSummaryR" class="bulk-summary" aria-live="polite">Select a platform for the right side, then enter the name list.</p>
       <div id="bulkEmployeePreviewR" class="bulk-preview hidden" aria-live="polite"></div>
      </section>
     </div>
@@ -2482,8 +2482,8 @@ Taylor"></textarea>
   </div>
   <div class="layout-scroll">
    <div class="layout-wrap">
-    <div class="side-card"><div class="side-head"><h3 id="leftSideTitle">SISI KIRI · 3 MEJA</h3><b id="leftSideCount">144 kursi</b></div><div class="muted" id="leftSideMeta">8 baris · 3 meja per baris · 6 kursi per meja</div><div id="leftRows"></div></div>
-    <div class="side-card"><div class="side-head"><h3 id="rightSideTitle">SISI KANAN · 2 MEJA</h3><b id="rightSideCount">96 kursi</b></div><div class="muted" id="rightSideMeta">8 baris · 2 meja per baris · 6 kursi per meja</div><div id="rightRows"></div></div>
+    <div class="side-card"><div class="side-head"><h3 id="leftSideTitle">LEFT SIDE · 3 DESKS</h3><b id="leftSideCount">144 seats</b></div><div class="muted" id="leftSideMeta">8 rows · 3 desks per row · 6 seats per desk</div><div id="leftRows"></div></div>
+    <div class="side-card"><div class="side-head"><h3 id="rightSideTitle">RIGHT SIDE · 2 DESKS</h3><b id="rightSideCount">96 seats</b></div><div class="muted" id="rightSideMeta">8 rows · 2 desks per row · 6 seats per desk</div><div id="rightRows"></div></div>
    </div>
   </div>
  </section>
@@ -2492,72 +2492,72 @@ Taylor"></textarea>
  <section id="platformPanel" class="tab-panel hidden">
   <div class="panel">
    <div class="toolbar" style="justify-content:space-between;align-items:center">
-    <div><h2 style="margin:0">Platform tools</h2><p class="muted" style="margin:5px 0 0">Kelola nama platform dan susunan platform per kursi dari satu tempat. Perubahan tersimpan online.</p></div>
+    <div><h2 style="margin:0">Platform tools</h2><p class="muted" style="margin:5px 0 0">Manage platform names and seat assignments in one place. Changes are saved online.</p></div>
     <span class="status">Admin only</span>
    </div>
-   <div class="notice" style="margin:12px 0">Pengelolaan nama dan warna platform dilakukan di sini. Daftar platform dipisahkan dari pemetaan kursi agar lebih mudah dibaca dan tidak tercampur dengan pengaturan denah.</div>
+   <div class="notice" style="margin:12px 0">Manage platform names and colors here. The platform list is separate from seat mapping for easier viewing and to keep it separate from layout settings.</div>
    <div class="platform-tools-grid">
     <div class="platform-manager-card">
-     <h3 style="margin:0 0 8px">Tambah platform</h3>
-     <p class="muted" style="margin:0 0 12px">Tambahkan satu platform atau masukkan banyak nama sekaligus. Daftar platform dan tombol edit sekarang berada di panel sebelah kanan.</p>
+     <h3 style="margin:0 0 8px">Add platform</h3>
+     <p class="muted" style="margin:0 0 12px">Add one platform or enter multiple names at once. The platform list and edit buttons are now in the panel on the right.</p>
      <div class="platform-form">
-      <div><label for="newPlatformName">Nama platform baru</label><input id="newPlatformName" placeholder="Contoh: VEGA-12"></div>
-      <div><label for="newPlatformColor">Warna</label><input id="newPlatformColor" type="color" value="#d97706"></div>
-      <button id="addPlatformBtn" class="primary" type="button">+ Tambah</button>
+      <div><label for="newPlatformName">New platform name</label><input id="newPlatformName" placeholder="Example: VEGA-12"></div>
+      <div><label for="newPlatformColor">Color</label><input id="newPlatformColor" type="color" value="#d97706"></div>
+      <button id="addPlatformBtn" class="primary" type="button"> + Add</button>
      </div>
      <div class="platform-bulk-add">
       <div class="platform-bulk-title">
-       <h4 style="margin:0">Tambah banyak platform sekaligus</h4>
-       <span class="muted">Satu nama per baris</span>
+       <h4 style="margin:0">Add multiple platforms at once</h4>
+       <span class="muted">One name per line</span>
       </div>
-      <p class="muted" style="margin:6px 0 10px">Tempel semua nama platform sekaligus. Nama JINX otomatis mendapat warna merah, VEGA oranye, dan ZANE hijau. Nama lain menggunakan warna default yang kamu pilih.</p>
-      <label for="bulkPlatformNames">Daftar nama platform</label>
+      <p class="muted" style="margin:6px 0 10px">Paste all platform names at once. JINX names automatically get red, VEGA orange, and ZANE green. Other names use the default color you choose.</p>
+      <label for="bulkPlatformNames">Platform name list</label>
       <textarea id="bulkPlatformNames" rows="5" placeholder="JINX-11&#10;JINX-20&#10;VEGA-12&#10;VEGA-13&#10;ZANE-15"></textarea>
       <div class="platform-bulk-controls">
-       <div class="platform-bulk-default-color"><label for="bulkPlatformDefaultColor">Warna default nama lain</label><input id="bulkPlatformDefaultColor" type="color" value="#64748b"></div>
-       <button id="previewBulkPlatforms" type="button">Periksa daftar</button>
-       <button id="applyBulkPlatforms" class="primary" type="button" disabled>+ Tambahkan semua</button>
-       <button id="clearBulkPlatforms" type="button">Bersihkan</button>
+       <div class="platform-bulk-default-color"><label for="bulkPlatformDefaultColor">Color default nama lain</label><input id="bulkPlatformDefaultColor" type="color" value="#64748b"></div>
+       <button id="previewBulkPlatforms" type="button">Review list</button>
+       <button id="applyBulkPlatforms" class="primary" type="button" disabled> + Addkan semua</button>
+       <button id="clearBulkPlatforms" type="button">Clear</button>
       </div>
-      <p id="bulkPlatformSummary" class="muted" aria-live="polite" style="margin:8px 0 0">Tempel daftar platform, lalu periksa sebelum menyimpan.</p>
+      <p id="bulkPlatformSummary" class="muted" aria-live="polite" style="margin:8px 0 0">Paste the platform list, then review it before saving.</p>
       <div id="bulkPlatformPreview" class="bulk-preview hidden" aria-live="polite"></div>
      </div>
     </div>
     <div class="platform-manager-card platform-catalog-card">
      <div class="platform-catalog-head">
       <div>
-       <h3 style="margin:0 0 8px">Daftar platform</h3>
-       <p class="muted" style="margin:0">Semua platform yang tersedia, status aktif, serta pengaturan nama dan warna.</p>
+       <h3 style="margin:0 0 8px">Platform list</h3>
+       <p class="muted" style="margin:0">All available platforms, their active status, and name and color settings.</p>
       </div>
-      <span class="status">Katalog platform</span>
+      <span class="status">Platform catalog</span>
      </div>
      <div class="platform-catalog-list">
-      <table class="platform-admin-table"><thead><tr><th>Platform</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="platformCatalogBody"><tr><td colspan="3">Memuat daftar platform...</td></tr></tbody></table>
+      <table class="platform-admin-table"><thead><tr><th>Platform</th><th>Status</th><th>Actions</th></tr></thead><tbody id="platformCatalogBody"><tr><td colspan="3">Loading platform list...</td></tr></tbody></table>
      </div>
      <p id="platformManagerMessage" class="muted" aria-live="polite" style="margin:10px 0 0"></p>
     </div>
    </div>
    <div class="platform-seat-tools">
     <div class="toolbar" style="justify-content:space-between;align-items:center">
-     <div><h3 style="margin:0">Pemetaan platform per sisi</h3><p id="platformMapDescription" class="muted" style="margin:5px 0 0">Pemetaan ditampilkan dalam dua panel berdampingan. Setiap panel memiliki pencarian dan filter sendiri.</p></div>
-     <button id="refreshPlatformMap" type="button">Refresh kedua sisi</button>
+     <div><h3 style="margin:0">Platform mapping by side</h3><p id="platformMapDescription" class="muted" style="margin:5px 0 0">The mapping is shown in two side-by-side panels. Each panel has its own search and filter.</p></div>
+     <button id="refreshPlatformMap" type="button">Refresh both sides</button>
     </div>
     <div class="platform-map-side-grid">
      <section class="platform-map-side platform-map-left" aria-labelledby="platformMapLeftTitle">
-      <div class="platform-map-side-head"><div><h3 id="platformMapLeftTitle">SISI KIRI</h3><p id="platformMapLeftMeta">144 kursi · 3 meja per baris</p></div><span class="platform-map-count" id="platformMapLeftCount">144 kursi</span></div>
+      <div class="platform-map-side-head"><div><h3 id="platformMapLeftTitle">LEFT SIDE</h3><p id="platformMapLeftMeta">144 seats · 3 desks per row</p></div><span class="platform-map-count" id="platformMapLeftCount">144 seats</span></div>
       <div class="platform-seat-filter">
-       <div class="field"><label for="platformSeatSearchL">Cari kode kursi — Sisi Kiri</label><input id="platformSeatSearchL" placeholder="Contoh: L-R1-T1-PC1"></div>
-       <div class="field"><label for="platformSeatFilterL">Filter platform Sisi Kiri</label><select id="platformSeatFilterL"><option value="">Semua platform sisi kiri</option><option value="__empty__">Belum ditentukan</option></select></div>
+       <div class="field"><label for="platformSeatSearchL">Search seat code — Left Side</label><input id="platformSeatSearchL" placeholder="Example: L-R1-T1-PC1"></div>
+       <div class="field"><label for="platformSeatFilterL">Filter Left Side platforms</label><select id="platformSeatFilterL"><option value="">All left-side platforms</option><option value="__empty__">Not assigned</option></select></div>
       </div>
-      <div class="platform-seat-list"><table><thead><tr><th style="width:180px">Kode kursi kiri</th><th>Platform</th><th style="width:100px">Status</th></tr></thead><tbody id="platformSeatBodyL"><tr><td colspan="3">Memuat pemetaan sisi kiri...</td></tr></tbody></table></div>
+      <div class="platform-seat-list"><table><thead><tr><th style="width:180px">Left seat code</th><th>Platform</th><th style="width:100px">Status</th></tr></thead><tbody id="platformSeatBodyL"><tr><td colspan="3">Loading left-side mapping...</td></tr></tbody></table></div>
      </section>
      <section class="platform-map-side platform-map-right" aria-labelledby="platformMapRightTitle">
-      <div class="platform-map-side-head"><div><h3 id="platformMapRightTitle">SISI KANAN</h3><p id="platformMapRightMeta">96 kursi · 2 meja per baris</p></div><span class="platform-map-count" id="platformMapRightCount">96 kursi</span></div>
+      <div class="platform-map-side-head"><div><h3 id="platformMapRightTitle">RIGHT SIDE</h3><p id="platformMapRightMeta">96 seats · 2 desks per row</p></div><span class="platform-map-count" id="platformMapRightCount">96 seats</span></div>
       <div class="platform-seat-filter">
-       <div class="field"><label for="platformSeatSearchR">Cari kode kursi — Sisi Kanan</label><input id="platformSeatSearchR" placeholder="Contoh: R-R1-T1-PC1"></div>
-       <div class="field"><label for="platformSeatFilterR">Filter platform Sisi Kanan</label><select id="platformSeatFilterR"><option value="">Semua platform sisi kanan</option><option value="__empty__">Belum ditentukan</option></select></div>
+       <div class="field"><label for="platformSeatSearchR">Search seat code — Right Side</label><input id="platformSeatSearchR" placeholder="Example: R-R1-T1-PC1"></div>
+       <div class="field"><label for="platformSeatFilterR">Filter Right Side platforms</label><select id="platformSeatFilterR"><option value="">All right-side platforms</option><option value="__empty__">Not assigned</option></select></div>
       </div>
-      <div class="platform-seat-list"><table><thead><tr><th style="width:180px">Kode kursi kanan</th><th>Platform</th><th style="width:100px">Status</th></tr></thead><tbody id="platformSeatBodyR"><tr><td colspan="3">Memuat pemetaan sisi kanan...</td></tr></tbody></table></div>
+      <div class="platform-seat-list"><table><thead><tr><th style="width:180px">Right seat code</th><th>Platform</th><th style="width:100px">Status</th></tr></thead><tbody id="platformSeatBodyR"><tr><td colspan="3">Loading right-side mapping...</td></tr></tbody></table></div>
      </section>
     </div>
     <p id="platformSeatMessage" class="muted" aria-live="polite" style="margin:9px 0 0"></p>
@@ -2567,43 +2567,43 @@ Taylor"></textarea>
 
  <section id="dashboardPanel" class="tab-panel hidden">
   <div class="panel">
-   <h2>Dashboard kehadiran — <span id="dashFloorLabel">Lantai 9</span></h2>
-   <div class="toolbar"><div class="field"><label>Tanggal</label><input id="dashDate" type="date"></div><div class="field"><label>Shift</label><select id="dashShift"><option>Pagi</option><option>Malam</option></select></div><button id="dashRefresh" class="primary">Tampilkan rekap</button></div>
+   <h2>Attendance dashboard — <span id="dashFloorLabel">Floor 9</span></h2>
+   <div class="toolbar"><div class="field"><label>Tanggal</label><input id="dashDate" type="date"></div><div class="field"><label>Shift</label><select id="dashShift"><option>Morning</option><option>Night</option></select></div><button id="dashRefresh" class="primary">Show summary</button></div>
    <div class="stats">
-    <div class="stat"><small>Total kursi</small><b id="dashTotalSeats">240</b></div><div class="stat"><small>Total hadir</small><b id="dashPresent">0</b></div>
-    <div class="stat"><small>Belum terisi</small><b id="dashEmpty">240</b></div><div class="stat"><small>Persentase hadir</small><b id="dashPercent">0%</b></div>
-    <div class="stat"><small>Platform aktif</small><b id="dashPlatforms">0</b></div>
+    <div class="stat"><small>Total seats</small><b id="dashTotalSeats">240</b></div><div class="stat"><small>Total present</small><b id="dashPresent">0</b></div>
+    <div class="stat"><small>Unassigned</small><b id="dashEmpty">240</b></div><div class="stat"><small>Attendance rate</small><b id="dashPercent">0%</b></div>
+    <div class="stat"><small>Active platforms</small><b id="dashPlatforms">0</b></div>
    </div>
-   <h3>Hadir per platform</h3><div id="platformSummary" class="muted">Belum ada data.</div>
+   <h3>Attendance by platform</h3><div id="platformSummary" class="muted">No data available.</div>
   </div>
  </section>
 
  <section id="employeePanel" class="tab-panel hidden">
   <div class="panel">
-   <div class="toolbar" style="justify-content:space-between"><div><h2>Employee database</h2><p class="muted">Daftar master karyawan terpisah dari denah kursi.</p></div><button id="addEmployee" class="primary">+ Tambah karyawan</button></div>
-   <div class="toolbar"><div class="field"><label>Cari nama / ID</label><input id="employeeSearch" placeholder="Ketik nama atau ID karyawan"></div><div class="field"><label>Filter status</label><select id="employeeStatus"><option value="active">Aktif</option><option value="all">Semua</option></select></div></div>
-   <div style="overflow:auto;margin-top:12px"><table class="table"><thead><tr><th>ID karyawan</th><th>Nama</th><th>Tim</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="employeeBody"></tbody></table></div>
+   <div class="toolbar" style="justify-content:space-between"><div><h2>Employee database</h2><p class="muted">The master employee list is separate from the seating layout.</p></div><button id="addEmployee" class="primary">+ Add employee</button></div>
+   <div class="toolbar"><div class="field"><label>Search name / ID</label><input id="employeeSearch" placeholder="Enter employee name or ID"></div><div class="field"><label>Filter status</label><select id="employeeStatus"><option value="active">Aktif</option><option value="all">All</option></select></div></div>
+   <div style="overflow:auto;margin-top:12px"><table class="table"><thead><tr><th>Employee ID</th><th>Nama</th><th>Team</th><th>Status</th><th>Actions</th></tr></thead><tbody id="employeeBody"></tbody></table></div>
   </div>
  </section>
 
  <section id="userHelpPanel" class="tab-panel hidden">
   <div class="panel">
    <h2>User & access management</h2>
-   <p class="muted">Admin dapat mengelola semua akun. Expat dapat membuat, mengubah, dan menonaktifkan akun Expat saja. TL tidak mengelola akun user.</p>
-   <div class="notice" style="margin:12px 0">Keamanan akun dijalankan melalui Supabase Edge Function <b>manage-users</b>. Secret/service_role key hanya disimpan sebagai secret server Supabase dan tidak pernah dimasukkan ke file HTML.</div>
+   <p class="muted">Admins can manage all accounts. Expats can create, edit, and deactivate Expat accounts only. TLs cannot manage user accounts.</p>
+   <div class="notice" style="margin:12px 0">Account security is handled through the Supabase Edge Function <b>manage-users</b>. The secret/service_role key is stored only as a Supabase server secret and is never placed in the HTML file.</div>
    <div class="toolbar">
-    <div class="field"><label>Nama lengkap</label><input id="newUserName" placeholder="Nama user"></div>
-    <div class="field"><label>Email login</label><input id="newUserEmail" type="email" placeholder="nama@company.com"></div>
-    <div class="field"><label>Password awal (min. 8 karakter)</label><input id="newUserPassword" type="password" placeholder="Password awal"></div>
+    <div class="field"><label>Full name</label><input id="newUserName" placeholder="User name"></div>
+    <div class="field"><label>Login email</label><input id="newUserEmail" type="email" placeholder="nama@company.com"></div>
+    <div class="field"><label>Initial password (min. 8 characters)</label><input id="newUserPassword" type="password" placeholder="Initial password"></div>
     <div class="field" id="newUserRoleField"><label>Role</label><select id="newUserRole"><option value="expat">Expat</option><option value="tl">TL</option><option value="admin">Admin</option></select></div>
-    <button id="createUserBtn" class="primary">+ Buat akun</button>
+    <button id="createUserBtn" class="primary">+ Create account</button>
    </div>
    <div class="toolbar" style="justify-content:space-between;margin-top:16px">
-    <h3>Daftar akun</h3><button id="refreshUsersBtn">Refresh daftar</button>
+    <h3>Account list</h3><button id="refreshUsersBtn">Refresh list</button>
    </div>
-   <div style="overflow:auto;margin-top:8px"><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="userAccountBody"><tr><td colspan="5">Klik Refresh daftar untuk memuat akun.</td></tr></tbody></table></div>
+   <div style="overflow:auto;margin-top:8px"><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="userAccountBody"><tr><td colspan="5">Klik Refresh list untuk memuat akun.</td></tr></tbody></table></div>
    <p id="userAccountMessage" class="muted" aria-live="polite"></p>
-   <div class="muted">Catatan keamanan: Expat dapat mengelola akun Expat saja. Hanya Admin yang dapat membuat atau mengubah role Admin dan TL. Semua tindakan pengelolaan akun diproses di server, bukan dengan service_role key di browser.</div>
+   <div class="muted">Security note: Expats can manage Expat accounts only. Only Admins can create or change Admin and TL roles. All account management actions are processed on the server, not with a service_role key in the browser.</div>
   </div>
  </section>
 </main>
@@ -2611,7 +2611,7 @@ Taylor"></textarea>
 <script>
 /* ================= CONFIG ONLINE =================
    1) Buat project di https://supabase.com
-   2) Isi URL dan anon key di bawah.
+   2) Enter the URL and anon key below.
    Jangan pernah memasukkan service_role key ke file ini.
 */
 const SUPABASE_URL = "https://droruitqvuqvgngtbhiu.supabase.co";
@@ -2629,14 +2629,14 @@ const today=()=>new Date().toLocaleDateString("en-CA");
 const HARMONY_FIXED_LAYOUT_DATE="1900-01-02";
 $("workDate").value=HARMONY_FIXED_LAYOUT_DATE;$("dashDate").value=today();
 const FLOOR8_DEFAULT={depthRows:5,leftTables:1,rightTables:1,seatsPerFace:3};
-const FLOOR8_META_DATE="1900-01-01", FLOOR8_META_SHIFT="Pagi", FLOOR8_META_CODE="__FLOOR8_LAYOUT_CONFIG_V1__";
+const FLOOR8_META_DATE="1900-01-01", FLOOR8_META_SHIFT="Morning", FLOOR8_META_CODE="__FLOOR8_LAYOUT_CONFIG_V1__";
 let floor8Config={...FLOOR8_DEFAULT};
 let floor8SavedConfig={...FLOOR8_DEFAULT};
 let activeFloor=(localStorage.getItem("fps_active_floor_v1")==="8")?"8":"9";
 function seatList(){
  const list=[];
- // Urutan mengikuti denah fisik: semua kursi BARIS ATAS dari kiri ke kanan,
- // lalu BARIS BAWAH dari kanan ke kiri, kemudian lanjut ke baris berikutnya.
+ // Urutan mengikuti denah fisik: semua kursi TOP ROW dari kiri ke kanan,
+ // lalu BOTTOM ROW dari kanan ke kiri, kemudian lanjut ke baris berikutnya.
  for(let r=1;r<=8;r++){
   for(const [side,tableCount] of [["L",3],["R",2]]){
    for(let t=1;t<=tableCount;t++)for(let pc=1;pc<=3;pc++)list.push({id:`${side}-R${r}-T${t}-PC${pc}`,side,row:r,table:t,pc});
@@ -2683,7 +2683,7 @@ async function loadFloor8Config(){
  }catch(error){
   try{const local=localStorage.getItem("fps_floor8_layout_v1");if(local)floor8Config=safeFloor8Config(JSON.parse(local));}catch{}
   floor8SavedConfig={...floor8Config};
-  console.warn("Konfigurasi Lantai 8 menggunakan contoh lokal:",error);
+  console.warn("Floor 8 configuration is using the local default example:",error);
  }
  refreshActiveSeatList();syncFloor8Inputs();updateFloorDisplay();
 }
@@ -2700,86 +2700,86 @@ function readFloor8Inputs(){
 function updateFloor8CapacityPreview(){
  if(!$("f8CapacityValue"))return;
  const c=readFloor8Inputs(),left=c.depthRows*c.leftTables*c.seatsPerFace*2,right=c.depthRows*c.rightTables*c.seatsPerFace*2;
- $("f8SeatsPerDeskTotal").value=`${c.seatsPerFace*2} kursi (${c.seatsPerFace} atas + ${c.seatsPerFace} bawah)`;
- $("f8CapacityValue").textContent=`${left+right} kursi`;
- $("f8CapacityBreakdown").textContent=`Sisi kiri ${left} · Sisi kanan ${right} · ${c.depthRows} baris`; 
+ $("f8SeatsPerDeskTotal").value=`${c.seatsPerFace*2} seats (${c.seatsPerFace} top + ${c.seatsPerFace} bottom)`;
+ $("f8CapacityValue").textContent=`${left+right} seats`;
+ $("f8CapacityBreakdown").textContent=`Left side ${left} · Right side ${right} · ${c.depthRows} rows`; 
 }
 async function saveFloor8Plan(){
- if(!canAdmin()){alert("Hanya Admin yang dapat mengubah denah perencanaan Lantai 8.");return}
+ if(!canAdmin()){alert("Only Admins can change the Floor 8 planning layout.");return}
  const next=readFloor8Inputs();
- if(next.leftTables+next.rightTables===0){alert("Tambahkan minimal satu meja pada Sisi Kiri atau Sisi Kanan.");return}
+ if(next.leftTables+next.rightTables===0){alert("Add at least one desk on the Left Side or Right Side.");return}
  const maxSeats=next.depthRows*(next.leftTables+next.rightTables)*next.seatsPerFace*2;
- if(maxSeats>3000){alert("Denah terlalu besar. Batas perencanaan adalah 3.000 kursi.");return}
+ if(maxSeats>3000){alert("The layout is too large. The planning limit is 3,000 seats.");return}
  const oldConfig={...floor8SavedConfig};
  const oldCapacity=floor8SeatList(oldConfig).length,newCapacity=floor8SeatList(next).length;
  const removed=floor8SeatList(oldConfig).filter(x=>!floor8SeatList(next).some(y=>y.id===x.id));
  if(removed.length){
   const {data:existing,error}=await sb.from("seat_assignments").select("seat_code,employee_name,platform").in("seat_code",removed.map(x=>x.id));
-  if(error){alert("Tidak dapat memeriksa data kursi yang akan keluar dari denah: "+error.message);return}
+  if(error){alert("Unable to check seat data that will be removed from the layout: "+error.message);return}
   const occupied=(existing||[]).filter(x=>(x.employee_name||"").trim()||(x.platform||"").trim()).length;
-  if(occupied&&!confirm(`Perubahan ukuran menghapus ${removed.length} kode kursi dari denah. Ada ${occupied} catatan nama/platform pada kode kursi tersebut di tanggal/shift yang tersimpan. Catatan tidak dihapus dari database, tetapi tidak tampil pada denah baru. Lanjutkan?`))return;
+  if(occupied&&!confirm(`Changing the dimensions will remove ${removed.length} seat codes from the layout. There are ${occupied} name/platform records for those seat codes in saved dates/shifts. These records will not be deleted from the database, but will not appear in the new layout. Continue?`))return;
  }
  const payload={work_date:FLOOR8_META_DATE,shift:FLOOR8_META_SHIFT,seat_code:FLOOR8_META_CODE,employee_name:JSON.stringify(next),platform:"",updated_by:currentUser.id};
- const btn=$("saveFloor8Plan");btn.disabled=true;btn.textContent="Menyimpan...";
+ const btn=$("saveFloor8Plan");btn.disabled=true;btn.textContent="Saving...";
  try{
   const {error}=await sb.from("seat_assignments").upsert(payload,{onConflict:"work_date,shift,seat_code"});
   if(error)throw error;
   floor8Config=next;floor8SavedConfig={...next};localStorage.setItem("fps_floor8_layout_v1",JSON.stringify(next));
   refreshActiveSeatList();updateFloorDisplay();
   if(activeFloor==="8")await loadAssignments();
-  $("floor8PlanStatus").textContent=`Denah Lantai 8 tersimpan online: ${oldCapacity} → ${newCapacity} kursi. Kamu dapat mengubah ukuran lagi saat pembangunan selesai.`;
+  $("floor8PlanStatus").textContent=`Floor 8 layout saved online: ${oldCapacity} → ${newCapacity} seats. You can adjust the dimensions again when construction is complete.`;
  }catch(error){
   floor8Config=oldConfig;floor8SavedConfig={...oldConfig};refreshActiveSeatList();updateFloorDisplay();
-  $("floor8PlanStatus").textContent="Gagal menyimpan denah online: "+error.message;
-  alert("Gagal menyimpan denah Lantai 8: "+error.message);
- }finally{btn.disabled=false;btn.textContent="Simpan denah Lantai 8";syncFloor8Inputs()}
+  $("floor8PlanStatus").textContent="Failed to save layout online: "+error.message;
+  alert("Failed to save the Floor 8 layout: "+error.message);
+ }finally{btn.disabled=false;btn.textContent="Save Floor 8 layout";syncFloor8Inputs()}
 }
 function updateFloorDisplay(){
  const is8=activeFloor==="8",c=floor8Config;
  const leftTables=is8?c.leftTables:3,rightTables=is8?c.rightTables:2,rows=is8?c.depthRows:8,perFace=is8?c.seatsPerFace:3;
  const leftTotal=rows*leftTables*perFace*2,rightTotal=rows*rightTables*perFace*2;
- const floorName=is8?"Lantai 8 · Perencanaan":"Lantai 9 · Operasional";
- const floorShort=`Lantai ${activeFloor}`;
- const leftMeta=`${rows} baris · ${leftTables} meja per baris · ${perFace*2} kursi per meja`;
- const rightMeta=`${rows} baris · ${rightTables} meja per baris · ${perFace*2} kursi per meja`;
+ const floorName=is8?"Floor 8 · Planning":"Floor 9 · Operations";
+ const floorShort=`Floor ${activeFloor}`;
+ const leftMeta=`${rows} rows · ${leftTables} meja per rows · ${perFace*2} seats per desk`;
+ const rightMeta=`${rows} rows · ${rightTables} meja per rows · ${perFace*2} seats per desk`;
  // Keep the floor selector, identity banner, capacity and all summary labels in sync.
  const floor9Option=$("activeFloorSelect")?.querySelector('option[value="9"]');
  const floor8Option=$("activeFloorSelect")?.querySelector('option[value="8"]');
- if(floor9Option)floor9Option.textContent=`Lantai 9 · Operasional · ${floor9Seats.length} kursi`;
- if(floor8Option)floor8Option.textContent=`Lantai 8 · Perencanaan · ${floor8SeatList(c).length} kursi`;
+ if(floor9Option)floor9Option.textContent=`Floor 9 · Operations · ${floor9Seats.length} seats`;
+ if(floor8Option)floor8Option.textContent=`Floor 8 · Planning · ${floor8SeatList(c).length} seats`;
  $("activeFloorLabel").textContent=floorName;
  $("activeFloorDescription").textContent=is8
-  ? `Kapasitas Lantai 8 saat ini ${TOTAL} kursi · ${rows} baris · ${leftTables} meja sisi kiri · ${rightTables} meja sisi kanan. Denah masih fleksibel dan datanya terpisah dari Lantai 9.`
-  : `Kapasitas tetap Lantai 9 adalah ${TOTAL} kursi. Data operasional Lantai 9 terpisah dari denah perencanaan Lantai 8.`;
- $("floorModeBadge").textContent=is8?"PLANNING":"OPERASIONAL";
+  ? `Current Floor 8 capacity: ${TOTAL} seats · ${rows} rows · ${leftTables} desks on the left · ${rightTables} desks on the right. The layout is still flexible and its data is separate from Floor 9.`
+  : `Fixed Floor 9 capacity is ${TOTAL} seats. Floor 9 operational data is separate from the Floor 8 planning layout.`;
+ $("floorModeBadge").textContent=is8?"PLANNING":"OPERATIONS";
  $("floorModeBadge").classList.toggle("planning",is8);
  $("floor8Planner").classList.toggle("hidden",!is8);
  $("totalCapacity").textContent=TOTAL;
- $("headerFloorSeatSummary").textContent=`${TOTAL} kursi · ${floorName} · Employee database · Attendance dashboard`;
+ $("headerFloorSeatSummary").textContent=`${TOTAL} seats · ${floorName} · Employee database · Attendance dashboard`;
  $("totalCapacityLabel").textContent=`Total kapasitas — ${floorShort}`;
- $("presentCountLabel").textContent=`Hadir / nama terisi — ${floorShort}`;
+ $("presentCountLabel").textContent=`Present / assigned names — ${floorShort}`;
  $("emptyCountLabel").textContent=`Kursi kosong — ${floorShort}`;
- $("platformCountLabel").textContent=`Platform terisi — ${floorShort}`;
- $("platformKindsLabel").textContent=`Platform berbeda — ${floorShort}`;
+ $("platformCountLabel").textContent=`Assigned platforms — ${floorShort}`;
+ $("platformKindsLabel").textContent=`Different platforms — ${floorShort}`;
  $("floorAttendanceHint").textContent=is8
-  ? `Lantai 8 · Perencanaan: isi nama karyawan pada kursi yang tersedia. Nama yang terisi dihitung sebagai hadir sesuai tanggal dan shift yang dipilih. Kapasitas mengikuti konfigurasi denah Lantai 8.`
-  : `Lantai 9 · Operasional: isi nama karyawan pada kursi yang tersedia. Nama yang terisi dihitung sebagai hadir sesuai tanggal dan shift yang dipilih. Kapasitas tetap 240 kursi.`;
- $("floorCarryForwardHint").innerHTML=`<b>Salin denah harian — ${floorName}:</b> Jika tanggal dan shift yang dipilih belum memiliki data, aplikasi menyalin nama, platform, dan posisi kursi dari tanggal kalender sebelumnya pada lantai yang sama. Data Lantai 8 dan Lantai 9 tetap dipisahkan.`;
- $("leftSideTitle").textContent=`SISI KIRI · ${leftTables} MEJA`;
- $("leftSideCount").textContent=`${leftTotal} kursi`;
+  ? `Floor 8 · Planning: enter employee names in available seats. Entered names are counted as present for the selected date and shift. Capacity follows the Floor 8 layout configuration.`
+  : `Floor 9 · Operations: enter employee names in available seats. Entered names are counted as present for the selected date and shift. Capacity remains 240 seats.`;
+ $("floorCarryForwardHint").innerHTML=`<b>Copy daily layout — ${floorName}:</b> If the selected date and shift have no data, the app copies names, platforms, and seat positions from the previous calendar date on the same floor. Floor 8 and Floor 9 data remain separate.`;
+ $("leftSideTitle").textContent=`LEFT SIDE · ${leftTables} DESKS`;
+ $("leftSideCount").textContent=`${leftTotal} seats`;
  $("leftSideMeta").textContent=leftMeta;
- $("rightSideTitle").textContent=`SISI KANAN · ${rightTables} MEJA`;
- $("rightSideCount").textContent=`${rightTotal} kursi`;
+ $("rightSideTitle").textContent=`RIGHT SIDE · ${rightTables} DESKS`;
+ $("rightSideCount").textContent=`${rightTotal} seats`;
  $("rightSideMeta").textContent=rightMeta;
- $("bulkLeftMeta").textContent=`${leftTotal} kursi · ${leftTables} meja`;
- $("bulkRightMeta").textContent=`${rightTotal} kursi · ${rightTables} meja`;
- $("bulkLeftTitle").textContent=is8?"SISI KIRI · LANTAI 8":"SISI KIRI";
- $("bulkRightTitle").textContent=is8?"SISI KANAN · LANTAI 8":"SISI KANAN";
- $("platformMapDescription").textContent=`Pemetaan kursi untuk ${floorShort} · ${TOTAL} kursi. Sisi Kiri dan Sisi Kanan memiliki daftar terpisah. Pemetaan mengikuti tanggal dan shift yang sedang dipilih.`;
- $("platformMapLeftMeta").textContent=`${leftTotal} kursi · ${leftTables} meja per baris`;
- $("platformMapLeftCount").textContent=`${leftTotal} kursi`;
- $("platformMapRightMeta").textContent=`${rightTotal} kursi · ${rightTables} meja per baris`;
- $("platformMapRightCount").textContent=`${rightTotal} kursi`;
+ $("bulkLeftMeta").textContent=`${leftTotal} seats · ${leftTables} meja`;
+ $("bulkRightMeta").textContent=`${rightTotal} seats · ${rightTables} meja`;
+ $("bulkLeftTitle").textContent=is8?"LEFT SIDE · LANTAI 8":"LEFT SIDE";
+ $("bulkRightTitle").textContent=is8?"RIGHT SIDE · LANTAI 8":"RIGHT SIDE";
+ $("platformMapDescription").textContent=`Seat mapping for ${floorShort} · ${TOTAL} seats. The Left Side and Right Side have separate lists. Mapping follows the currently selected date and shift.`;
+ $("platformMapLeftMeta").textContent=`${leftTotal} seats · ${leftTables} meja per baris`;
+ $("platformMapLeftCount").textContent=`${leftTotal} seats`;
+ $("platformMapRightMeta").textContent=`${rightTotal} seats · ${rightTables} meja per baris`;
+ $("platformMapRightCount").textContent=`${rightTotal} seats`;
  $("dashFloorLabel").textContent=floorShort;
  $("dashTotalSeats").textContent=TOTAL;
 }
@@ -2849,16 +2849,16 @@ function setApp(on){
 // Inactivity auto-logout is disabled. Users remain signed in while the Supabase session is valid.
 function showLoginMessage(t){$("loginMessage").textContent=t}
 async function login(){
- if(!sb){showLoginMessage("Koneksi Supabase belum aktif. Periksa konfigurasi URL dan Publishable Key di index.html.");return}
+ if(!sb){showLoginMessage("Supabase connection is not active. Check the URL and Publishable Key configuration in index.html.");return}
  const button=$("loginBtn");
  button.disabled=true;
- showLoginMessage("Sedang login...");
+ showLoginMessage("Signing in...");
  try{
   const {data,error}=await sb.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
   if(error){showLoginMessage(error.message);return}
   await startSession(data.user);
  }catch(error){
-  showLoginMessage("Gagal menghubungi Supabase: "+(error?.message||"Periksa koneksi internet."));
+  showLoginMessage("Failed to connect to Supabase: "+(error?.message||"Check your internet connection."));
  }finally{
   button.disabled=false;
  }
@@ -2866,7 +2866,7 @@ async function login(){
 async function startSession(user){
  currentUser=user;
  const {data:profile,error}=await sb.from("profiles").select("full_name,role").eq("id",user.id).single();
- if(error||!profile){await sb.auth.signOut();setApp(false);showLoginMessage("Profil user belum dibuat oleh admin. Hubungi administrator.");return}
+ if(error||!profile){await sb.auth.signOut();setApp(false);showLoginMessage("Your user profile has not been created by an admin. Contact the administrator.");return}
  currentRole=profile.role;
  $("userBadge").textContent=(profile.full_name||user.email)+" · "+currentRole.toUpperCase();
  setApp(true);
@@ -2903,7 +2903,7 @@ function applyPermissions(){
 }
 async function loadPlatforms(){
  const {data,error}=await sb.from("platforms").select("id,name,color,active").order("name");
- if(error){platforms=[];console.error(error);if(typeof setPlatformManagerMessage==="function")setPlatformManagerMessage("Gagal memuat daftar platform: "+error.message)}else platforms=data||[];
+ if(error){platforms=[];console.error(error);if(typeof setPlatformManagerMessage==="function")setPlatformManagerMessage("Failed to load platform list: "+error.message)}else platforms=data||[];
  if(typeof renderPlatformCatalog==="function")renderPlatformCatalog();
  if(typeof renderBulkPlatformOptions==="function")renderBulkPlatformOptions();
  if(typeof renderPlatformSeatFilters==="function")renderPlatformSeatFilters();
@@ -2913,12 +2913,12 @@ function setPlatformSeatMessage(text){if($("platformSeatMessage"))$("platformSea
 function platformCatalogColor(p){return /^#[0-9a-f]{6}$/i.test(String(p.color||""))?p.color:"#64748b"}
 function renderPlatformCatalog(){
  const body=$("platformCatalogBody");if(!body)return;
- if(!canAdmin()){body.innerHTML='<tr><td colspan="3">Hanya Admin yang dapat mengelola daftar platform.</td></tr>';return}
- if(!platforms.length){body.innerHTML='<tr><td colspan="3">Belum ada platform. Tambahkan platform baru di atas.</td></tr>';return}
+ if(!canAdmin()){body.innerHTML='<tr><td colspan="3">Only Admins can manage the platform list.</td></tr>';return}
+ if(!platforms.length){body.innerHTML='<tr><td colspan="3">No platforms yet. Add a new platform above.</td></tr>';return}
  body.innerHTML=platforms.map(p=>`<tr>
   <td><span class="platform-swatch" style="background:${escapeAttr(platformCatalogColor(p))}"></span><b>${escapeHtml(p.name)}</b></td>
-  <td>${p.active?'<span class="status">Aktif</span>':'<span class="muted">Nonaktif</span>'}</td>
-  <td class="actions"><button type="button" data-platform-edit="${escapeAttr(p.id)}">Edit</button><button type="button" class="${p.active?'danger':'primary'}" data-platform-toggle="${escapeAttr(p.id)}">${p.active?'Nonaktifkan':'Aktifkan'}</button></td>
+  <td>${p.active?'<span class="status">Active</span>':'<span class="muted">Inactive</span>'}</td>
+  <td class="actions"><button type="button" data-platform-edit="${escapeAttr(p.id)}">Edit</button><button type="button" class="${p.active?'danger':'primary'}" data-platform-toggle="${escapeAttr(p.id)}">${p.active?'Deactivate':'Activate'}</button></td>
  </tr>`).join("");
  body.querySelectorAll("[data-platform-edit]").forEach(b=>b.onclick=()=>editPlatform(b.dataset.platformEdit));
  body.querySelectorAll("[data-platform-toggle]").forEach(b=>b.onclick=()=>togglePlatform(b.dataset.platformToggle));
@@ -2929,14 +2929,14 @@ function renderPlatformSeatFilters(){
  renderPlatformSeatEditorSide("R");
 }
 async function addPlatform(){
- if(!canAdmin()){alert("Hanya Admin yang dapat menambahkan platform.");return}
+ if(!canAdmin()){alert("Only Admins can add platforms.");return}
  const name=$("newPlatformName").value.trim(),color=$("newPlatformColor").value||"#64748b";
- if(!name){alert("Isi nama platform terlebih dahulu.");return}
+ if(!name){alert("Enter a platform name first.");return}
  
  const duplicate=platforms.some(p=>p.name.toLowerCase()===name.toLowerCase());
- if(duplicate){alert("Nama platform sudah ada. Gunakan nama yang berbeda atau edit platform yang ada.");return}
+ if(duplicate){alert("Platform name sudah ada. Gunakan nama yang berbeda atau edit platform yang ada.");return}
  const {error}=await sb.from("platforms").insert({name,color,active:true});
- if(error){setPlatformManagerMessage("Gagal menambahkan platform: "+error.message);alert("Gagal menambahkan platform: "+error.message);return}
+ if(error){setPlatformManagerMessage("Failed menambahkan platform: "+error.message);alert("Failed menambahkan platform: "+error.message);return}
  $("newPlatformName").value="";await loadPlatforms();setPlatformManagerMessage(`Platform ${name} berhasil ditambahkan.`);
 }
 function bulkPlatformColorForName(name){
@@ -2966,7 +2966,7 @@ function updateBulkPlatformSummary(){
  if(!summary||!button||!preview)return;
  const result=parseBulkPlatformNames(),{rows,duplicateInList,alreadyExists}=result;
  button.disabled=!canAdmin()||rows.length===0;
- if(!String($("bulkPlatformNames").value||"").trim())summary.textContent="Tempel daftar platform, lalu periksa sebelum menyimpan.";
+ if(!String($("bulkPlatformNames").value||"").trim())summary.textContent="Paste the platform list, then review it before saving.";
  else{
   const parts=[`${rows.length} platform baru siap ditambahkan.`];
   if(alreadyExists)parts.push(`${alreadyExists} nama sudah ada dan akan dilewati.`);
@@ -2979,45 +2979,45 @@ function updateBulkPlatformSummary(){
  }else{preview.classList.add("hidden");preview.textContent=""}
 }
 async function addBulkPlatforms(){
- if(!canAdmin()){alert("Hanya Admin yang dapat menambahkan platform.");return}
+ if(!canAdmin()){alert("Only Admins can add platforms.");return}
  const {rows,duplicateInList,alreadyExists}=parseBulkPlatformNames();
- if(!rows.length){alert("Tidak ada nama platform baru untuk ditambahkan. Periksa apakah daftar kosong atau semua nama sudah terdaftar.");return}
+ if(!rows.length){alert("There are no new platform names to add. Check whether the list is empty or all names are already registered.");return}
  if(rows.length>500){alert("Maksimal 500 platform dalam satu proses. Bagi daftar menjadi beberapa batch.");return}
  const examples=rows.slice(0,16).map((p,i)=>`${i+1}. ${p.name}`).join("\n");
  const more=rows.length>16?`\n…dan ${rows.length-16} lainnya`:"";
  const notes=[alreadyExists?`${alreadyExists} nama yang sudah ada akan dilewati.`:"",duplicateInList?`${duplicateInList} duplikat pada daftar akan dilewati.`:""].filter(Boolean).join(" ");
- if(!confirm(`Tambahkan ${rows.length} platform sekaligus?\n${notes}\n\n${examples}${more}\n\nWarna otomatis: JINX merah, VEGA oranye, ZANE hijau. Nama lain memakai warna default.`))return;
- const button=$("applyBulkPlatforms");button.disabled=true;button.textContent="Menyimpan...";
- setPlatformManagerMessage(`Menyimpan ${rows.length} platform...`);
+ if(!confirm(`Add ${rows.length} platforms at once?\n${notes}\n\n${examples}${more}\n\nAutomatic colors: JINX red, VEGA orange, ZANE green. Other names use the default color.`))return;
+ const button=$("applyBulkPlatforms");button.disabled=true;button.textContent="Saving...";
+ setPlatformManagerMessage(`Saving ${rows.length} platforms...`);
  try{
   const {error}=await sb.from("platforms").insert(rows);
   if(error)throw error;
   $("bulkPlatformNames").value="";
   await loadPlatforms();
   updateBulkPlatformSummary();
-  setPlatformManagerMessage(`Berhasil menambahkan ${rows.length} platform. ${alreadyExists+duplicateInList} nama duplikat/sudah terdaftar dilewati.`);
+  setPlatformManagerMessage(`Successfully added ${rows.length} platforms. Skipped ${alreadyExists+duplicateInList} duplicate/already registered names.`);
  }catch(error){
-  setPlatformManagerMessage("Gagal menambahkan platform: "+error.message);
-  alert("Gagal menambahkan platform: "+error.message);
+  setPlatformManagerMessage("Failed menambahkan platform: "+error.message);
+  alert("Failed menambahkan platform: "+error.message);
  }finally{
-  button.textContent="+ Tambahkan semua";
+  button.textContent=" + Addkan semua";
   updateBulkPlatformSummary();
  }
 }
 async function editPlatform(id){
  if(!canAdmin())return;
  const p=platforms.find(x=>x.id===id);if(!p)return;
- const name=prompt("Nama platform:",p.name);if(name===null)return;
- const nextName=name.trim();if(!nextName){alert("Nama platform tidak boleh kosong.");return}
- const color=prompt("Warna HEX platform (contoh #c52e49):",platformCatalogColor(p));if(color===null)return;
- const nextColor=color.trim();if(!/^#[0-9a-f]{6}$/i.test(nextColor)){alert("Format warna harus seperti #c52e49.");return}
+ const name=prompt("Platform name:",p.name);if(name===null)return;
+ const nextName=name.trim();if(!nextName){alert("Platform name tidak boleh kosong.");return}
+ const color=prompt("Color HEX platform (contoh #c52e49):",platformCatalogColor(p));if(color===null)return;
+ const nextColor=color.trim();if(!/^#[0-9a-f]{6}$/i.test(nextColor)){alert("Color format must look like #c52e49.");return}
  const same=platforms.find(x=>x.id!==id&&x.name.toLowerCase()===nextName.toLowerCase());
- if(same){alert("Nama platform tersebut sudah dipakai platform lain.");return}
+ if(same){alert("Platform name tersebut sudah dipakai platform lain.");return}
  const oldName=p.name,renamed=oldName!==nextName;
  const affected=(Object.values(assignments).filter(x=>String(x.platform||"").trim()===oldName).length);
- const promptText=renamed?`Ubah nama ${oldName} menjadi ${nextName}?\n\nNama platform di semua tanggal dan shift yang memakai nama persis ${oldName} juga akan ikut diperbarui.`:`Simpan warna baru untuk ${oldName}?`;
+ const promptText=renamed?`Change the name ${oldName} to ${nextName}?\n\nThe platform name will also be updated for all dates and shifts that use the exact name ${oldName}.`:`Save the new color for ${oldName}?`;
  if(!confirm(promptText))return;
- setPlatformManagerMessage("Menyimpan perubahan platform...");
+ setPlatformManagerMessage("Saving platform changes...");
  try{
   const {error:catalogError}=await sb.from("platforms").update({name:nextName,color:nextColor}).eq("id",id);
   if(catalogError)throw catalogError;
@@ -3025,20 +3025,20 @@ async function editPlatform(id){
    const {error:seatError}=await sb.from("seat_assignments").update({platform:nextName,updated_by:currentUser.id}).eq("platform",oldName);
    if(seatError){
     const {error:rollbackError}=await sb.from("platforms").update({name:oldName,color:p.color}).eq("id",id);
-    throw new Error("Nama katalog sudah diperbarui tetapi pemutakhiran label kursi gagal: "+seatError.message+(rollbackError?"; rollback katalog juga gagal: "+rollbackError.message:"; nama katalog sudah dikembalikan."));
+    throw new Error("The catalog name was updated, but updating seat labels failed: "+seatError.message+(rollbackError?"; catalog rollback also failed: "+rollbackError.message:"; the catalog name has been restored."));
    }
   }
   await loadPlatforms();await loadAssignments();renderPlatformSeatEditor();
-  setPlatformManagerMessage(renamed?`Nama ${oldName} berhasil diubah menjadi ${nextName}. Semua catatan historis dengan nama lama ikut diperbarui.`:`Warna ${nextName} berhasil diperbarui.`);
- }catch(error){setPlatformManagerMessage("Gagal menyimpan: "+error.message);alert("Gagal menyimpan platform: "+error.message)}
+  setPlatformManagerMessage(renamed?`Nama ${oldName} berhasil diubah menjadi ${nextName}. All catatan historis dengan nama lama ikut diperbarui.`:`Color ${nextName} berhasil diperbarui.`);
+ }catch(error){setPlatformManagerMessage("Failed to save: "+error.message);alert("Failed to save platform: "+error.message)}
 }
 async function togglePlatform(id){
  if(!canAdmin())return;
  const p=platforms.find(x=>x.id===id);if(!p)return;
  const next=!p.active;
- if(!confirm(`${next?'Aktifkan':'Nonaktifkan'} platform ${p.name}? Data kursi lama tidak akan dihapus.`))return;
+ if(!confirm(`${next?'Activate':'Deactivate'} platform ${p.name}? Existing seat data will not be deleted.`))return;
  const {error}=await sb.from("platforms").update({active:next}).eq("id",id);
- if(error){alert("Gagal mengubah status platform: "+error.message);return}
+ if(error){alert("Failed to change platform status: "+error.message);return}
  await loadPlatforms();renderPlatformSeatEditor();setPlatformManagerMessage(`Platform ${p.name} berhasil ${next?'diaktifkan':'dinonaktifkan'}.`);
 }
 function renderPlatformSeatEditor(){
@@ -3049,7 +3049,7 @@ function renderPlatformSeatEditorSide(side){
  const suffix=side==="L"?"L":"R";
  const body=$("platformSeatBody"+suffix);if(!body)return;
  if(!canAdmin()){
-  body.innerHTML='<tr><td colspan="3">Hanya Admin yang dapat mengubah pemetaan platform.</td></tr>';
+  body.innerHTML='<tr><td colspan="3">Only Admins can change platform mapping.</td></tr>';
   return;
  }
  const q=String($("platformSeatSearch"+suffix)?.value||"").trim().toLowerCase();
@@ -3059,8 +3059,8 @@ function renderPlatformSeatEditorSide(side){
  const filterSelect=$("platformSeatFilter"+suffix);
  const previousFilter=filterSelect?.value||"";
  if(filterSelect){
-  const defaultLabel=side==="L"?"Semua platform sisi kiri":"Semua platform sisi kanan";
-  filterSelect.innerHTML=`<option value="">${defaultLabel}</option><option value="__empty__">Belum ditentukan</option>`+distinct.map(name=>`<option value="${escapeAttr(name)}">${escapeHtml(name)}</option>`).join("");
+  const defaultLabel=side==="L"?"All left-side platforms":"All right-side platforms";
+  filterSelect.innerHTML=`<option value="">${defaultLabel}</option><option value="__empty__">Not assigned</option>`+distinct.map(name=>`<option value="${escapeAttr(name)}">${escapeHtml(name)}</option>`).join("");
   if([...filterSelect.options].some(o=>o.value===previousFilter))filterSelect.value=previousFilter;
  }
  const activeFilter=filterSelect?.value||"";
@@ -3068,30 +3068,30 @@ function renderPlatformSeatEditorSide(side){
   const code=seat.id.toLowerCase(),current=String(assignments[seat.id]?.platform||"").trim();
   return (!q||code.includes(q))&&(!activeFilter||(activeFilter==="__empty__"?!current:current.toLowerCase()===activeFilter.toLowerCase()));
  });
- if(!rows.length){body.innerHTML='<tr><td colspan="3">Tidak ada kursi yang cocok pada '+(side==="L"?"Sisi Kiri":"Sisi Kanan")+'.</td></tr>';return}
+ if(!rows.length){body.innerHTML='<tr><td colspan="3">No matching seats on the '+(side==="L"?"Left Side":"Right Side")+'.</td></tr>';return}
  const active=platforms.filter(p=>p.active);
  body.innerHTML=rows.map(seat=>{
   const current=String(assignments[seat.id]?.platform||"");
   const hasCurrent=current&&!active.some(p=>p.name===current);
-  const options='<option value="">Belum ditentukan</option>'+(hasCurrent?`<option value="${escapeAttr(current)}" selected>${escapeHtml(current)} (lama/nonaktif)</option>`:'')+active.map(p=>`<option value="${escapeAttr(p.name)}" ${p.name===current?'selected':''}>${escapeHtml(p.name)}</option>`).join("");
-  return `<tr><td>${escapeHtml(seat.id)}</td><td><select data-seat-platform="${escapeAttr(seat.id)}">${options}</select></td><td><span class="platform-save-state" data-platform-state="${escapeAttr(seat.id)}">${current?'Tersimpan':'Kosong'}</span></td></tr>`;
+  const options='<option value="">Not assigned</option>'+(hasCurrent?`<option value="${escapeAttr(current)}" selected>${escapeHtml(current)} (previously assigned/inactive)</option>`:'')+active.map(p=>`<option value="${escapeAttr(p.name)}" ${p.name===current?'selected':''}>${escapeHtml(p.name)}</option>`).join("");
+  return `<tr><td>${escapeHtml(seat.id)}</td><td><select data-seat-platform="${escapeAttr(seat.id)}">${options}</select></td><td><span class="platform-save-state" data-platform-state="${escapeAttr(seat.id)}">${current?'Saved':'Empty'}</span></td></tr>`;
  }).join("");
  body.querySelectorAll("[data-seat-platform]").forEach(select=>select.onchange=()=>saveSeatPlatform(select.dataset.seatPlatform,select.value));
 }
 async function saveSeatPlatform(seatCode,platformName){
- if(!canEditSeats()){alert("Kamu tidak memiliki akses untuk mengubah pemetaan platform.");return}
+ if(!canEditSeats()){alert("You do not have permission to change platform mapping.");return}
  if(String(platformName||"").trim().toUpperCase()==="OFF"){
-  alert("Platform OFF tidak diperbolehkan. Kosongkan pilihan atau gunakan nama platform lain.");
+  alert("Platform OFF tidak diperbolehkan. Emptykan pilihan atau gunakan nama platform lain.");
   return;
  }
  const state=document.querySelector(`[data-platform-state="${CSS.escape(seatCode)}"]`);
- if(state)state.textContent="Menyimpan...";
+ if(state)state.textContent="Saving...";
  assignments[seatCode] ||= {seat_code:seatCode,employee_name:"",platform:""};
  assignments[seatCode].platform=platformName;
  const payload={work_date:HARMONY_FIXED_LAYOUT_DATE,shift:$("workShift").value,seat_code:seatCode,employee_name:assignments[seatCode].employee_name||"",platform:platformName||"",updated_by:currentUser.id};
  const {error}=await sb.from("seat_assignments").upsert(payload,{onConflict:"work_date,shift,seat_code"});
- if(error){if(state)state.textContent="Gagal";setPlatformSeatMessage("Gagal menyimpan "+seatCode+": "+error.message);await loadAssignments();return}
- if(state)state.textContent="Tersimpan";
+ if(error){if(state)state.textContent="Failed";setPlatformSeatMessage("Failed menyimpan "+seatCode+": "+error.message);await loadAssignments();return}
+ if(state)state.textContent="Saved";
  renderSeats("L",activeFloor==="8"?floor8Config.leftTables:3);renderSeats("R",activeFloor==="8"?floor8Config.rightTables:2);updateStats();renderBulkPlatformOptions();updateBulkSummary();setPlatformSeatMessage(`${seatCode} berhasil disimpan dengan platform ${platformName||'(belum ditentukan)'}.`);
 }
 async function refreshPlatformTools(){
@@ -3114,14 +3114,14 @@ async function loadAssignments(){
  const loadSequence=++assignmentLoadSequence;
  const date=HARMONY_FIXED_LAYOUT_DATE,shift=$("workShift").value;
  $("workDate").value=HARMONY_FIXED_LAYOUT_DATE;
- message("Memuat denah tetap...");
+ message("Loading fixed layout...");
  const activeSeatIds=new Set(seats.map(x=>x.id));
  let {data,error}=await sb.from("seat_assignments").select("seat_code,employee_name,platform")
   .eq("work_date",date).eq("shift",shift);
  if(loadSequence!==assignmentLoadSequence)return;
- if(error){message("Gagal memuat: "+error.message);return}
+ if(error){message("Failed memuat: "+error.message);return}
  let rows=(data||[]).filter(x=>activeSeatIds.has(x.seat_code));
- let loadMessage="Denah tetap tersinkron online · tidak reset saat pergantian hari.";
+ let loadMessage="Fixed layout synced online · does not reset when the day changes.";
 
  // Safe one-time migration PER SEAT and per shift.
  // Existing permanent rows (including intentionally empty seats) are never overwritten.
@@ -3134,7 +3134,7 @@ async function loadAssignments(){
    .neq("work_date",date).eq("shift",shift).in("seat_code",missingSeatIds)
    .order("work_date",{ascending:false}).limit(10000);
   if(loadSequence!==assignmentLoadSequence)return;
-  if(historyError){message("Gagal mengambil denah tersimpan sebelumnya: "+historyError.message);return}
+  if(historyError){message("Failed mengambil denah tersimpan sebelumnya: "+historyError.message);return}
   const latestBySeat=new Map();
   (historyRows||[]).forEach(row=>{if(!latestBySeat.has(row.seat_code))latestBySeat.set(row.seat_code,row)});
   const migrated=[...latestBySeat.values()].map(row=>({
@@ -3147,7 +3147,7 @@ async function loadAssignments(){
    if(migrateError){message("Migrasi denah tetap gagal: "+migrateError.message);return}
    const migratedIds=new Set(migrated.map(row=>row.seat_code));
    rows=[...rows,...migrated.filter(row=>!permanentSeatIds.has(row.seat_code))];
-   loadMessage=`Denah ${shift} dipertahankan. Kursi yang belum punya data permanen dilengkapi dari data terakhir; riwayat lama tidak dihapus.`;
+   loadMessage=`The ${shift} layout has been preserved. Seats without permanent data are filled from the latest data; old history is not deleted.`;
   }
  }
  assignments={};rows.forEach(x=>assignments[x.seat_code]=x);
@@ -3161,7 +3161,7 @@ function orderedSeatCodesByDiagram(){
  // Urutan denah zig-zag yang sama dengan Platform tools: sisi kiri kemudian kanan.
  return seats.map(seat=>seat.id);
 }
-function sideLabel(side){return side==="L"?"Sisi Kiri":"Sisi Kanan"}
+function sideLabel(side){return side==="L"?"Left Side":"Right Side"}
 function parseBulkNames(side){
  const raw=$("bulkEmployeeNames"+side)?.value||"";
  const names=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
@@ -3183,8 +3183,8 @@ function renderBulkPlatformOptions(side){
  const previous=select.value;
  const assignedOnSide=new Set(seats.filter(seat=>seat.side===side).map(seat=>String(assignments[seat.id]?.platform||"").trim().toLowerCase()).filter(Boolean));
  const active=platforms.filter(p=>p.active&&assignedOnSide.has(String(p.name||"").trim().toLowerCase()));
- const emptyText=side==="L"?"Belum ada platform yang dipetakan di Sisi Kiri":"Belum ada platform yang dipetakan di Sisi Kanan";
- select.innerHTML='<option value="">'+(active.length?"Pilih platform untuk "+sideLabel(side):emptyText)+'</option>'+active.map(p=>`<option value="${escapeAttr(p.name)}">${escapeHtml(p.name)}</option>`).join("");
+ const emptyText=side==="L"?"No platforms are mapped on the Left Side":"No platforms are mapped on the Right Side";
+ select.innerHTML='<option value="">'+(active.length?"Select a platform for "+sideLabel(side):emptyText)+'</option>'+active.map(p=>`<option value="${escapeAttr(p.name)}">${escapeHtml(p.name)}</option>`).join("");
  if(active.some(p=>p.name===previous))select.value=previous;
 }
 function updateBulkSummary(side){
@@ -3197,14 +3197,14 @@ function updateBulkSummary(side){
  const willAdd=Math.min(names.length,available.length);
  button.disabled=!canEditSeats()||!platformName||willAdd===0;
  let messageText;
- if(!platformName)messageText=names.length?`${names.length} nama unik terdeteksi. Pilih platform yang dipetakan di ${sideLabel(side)}.`:`Pilih platform ${sideLabel(side).toLowerCase()}, lalu masukkan daftar nama.`;
- else messageText=names.length?`${names.length} nama unik · ${platformName} · ${available.length} kursi kosong di ${sideLabel(side)} · ${willAdd} nama akan ditempatkan.`:`Platform ${platformName} dipilih khusus untuk ${sideLabel(side)}. Tersedia ${available.length} kursi kosong.`;
+ if(!platformName)messageText=names.length?`${names.length} nama unik terdeteksi. Select a mapped platform on the ${sideLabel(side)}.`:`Select a platform for the ${sideLabel(side)}, then enter the name list.`;
+ else messageText=names.length?`${names.length} unique names · ${platformName} · ${available.length} empty seats on the ${sideLabel(side)} · ${willAdd} names will be assigned.`:`Platform ${platformName} is selected exclusively for the ${sideLabel(side)}. ${available.length} empty seats are available.`;
  if(duplicates)messageText+=` ${duplicates} nama duplikat dalam daftar akan dilewati.`;
- if(names.length>available.length)messageText+=` ${names.length-available.length} nama belum mendapat kursi karena slot di ${sideLabel(side)} tidak cukup.`;
+ if(names.length>available.length)messageText+=` ${names.length-available.length} names could not be assigned because there are not enough seats on the ${sideLabel(side)}.`;
  summary.textContent=messageText;
  if(names.length&&platformName&&available.length){
   preview.classList.remove("hidden");
-  preview.textContent=names.slice(0,30).map((name,i)=>`${i+1}. ${name} → ${available[i]||"Tidak ada slot tersisa di sisi ini"}`).join("\n")+(names.length>30?`\n…dan ${names.length-30} nama lainnya`:"");
+  preview.textContent=names.slice(0,30).map((name,i)=>`${i+1}. ${name} → ${available[i]||"No remaining slots on this side"}`).join("\n")+(names.length>30?`\n…and ${names.length-30} more names`:"");
  }else{preview.classList.add("hidden");preview.textContent=""}
 }
 function setEntryMode(mode){
@@ -3216,36 +3216,36 @@ function setEntryMode(mode){
  if(isBulk)updateBulkSummary();
 }
 async function applyBulkNames(side){
- if(!(side==="L"||side==="R")){alert("Pilih sisi kiri atau kanan terlebih dahulu.");return}
+ if(!(side==="L"||side==="R")){alert("Select the left or right side first.");return}
  if(!canEditSeats()){alert("Akun ini tidak memiliki izin mengubah denah.");return}
  const {names,duplicates}=parseBulkNames(side);
  const platformName=$("bulkTargetPlatform"+side).value;
- if(!platformName){alert(`Pilih platform untuk ${sideLabel(side)} terlebih dahulu.`);return}
- if(!names.length){alert(`Masukkan minimal satu nama untuk ${sideLabel(side)}.`);return}
+ if(!platformName){alert(`Select a platform for ${sideLabel(side)} first.`);return}
+ if(!names.length){alert(`Enter at least one name for the ${sideLabel(side)}.`);return}
  const date=HARMONY_FIXED_LAYOUT_DATE,shift=$("workShift").value;
  const available=availableSeatCodesForPlatform(platformName,side);
- if(!available.length){alert(`Tidak ada kursi kosong platform ${platformName} di ${sideLabel(side)}. Sisi lain tidak akan digunakan.`);return}
- if(names.length>available.length){alert(`Daftar berisi ${names.length} nama, tetapi ${sideLabel(side)} hanya memiliki ${available.length} kursi kosong untuk platform ${platformName}. Kurangi daftar nama atau atur pemetaan sisi ini melalui Platform tools.`);return}
+ if(!available.length){alert(`There are no empty seats for platform ${platformName} on the ${sideLabel(side)}. The other side will not be used.`);return}
+ if(names.length>available.length){alert(`The list contains ${names.length} names, but the ${sideLabel(side)} has only ${available.length} empty seats for platform ${platformName}. Reduce the list or adjust this side through Platform Tools.`);return}
  const preview=names.map((name,i)=>`${i+1}. ${name} → ${available[i]}`).slice(0,18).join("\n");
  const more=names.length>18?`\n…dan ${names.length-18} nama lainnya`:"";
- if(!confirm(`Masukkan ${names.length} nama hanya ke ${sideLabel(side)} untuk platform ${platformName}?\nTanggal ${date} · Shift ${shift}\nUrutan sisi ini: baris atas kiri ke kanan, lalu baris bawah kanan ke kiri; lanjut ke baris berikutnya. Data sisi lainnya tidak akan disentuh.\n\n${preview}${more}\n\nKursi dari platform lain dan semua kursi di sisi seberang akan dilewati.`))return;
+ if(!confirm(`Assign ${names.length} names to the ${sideLabel(side)} for platform ${platformName}?\nDate ${date} · Shift ${shift}\nOrder on this side: top row left to right, then bottom row right to left; continue to the next row. Data on the other side will not be touched.\n\n${preview}${more}\n\nSeats from other platforms and all seats on the opposite side will be skipped.`))return;
  const rows=names.map((name,i)=>{
   const seatCode=available[i],existing=assignments[seatCode]||{};
   return {work_date:date,shift,seat_code:seatCode,employee_name:name,platform:existing.platform,updated_by:currentUser.id};
  });
- const button=$("applyBulkNames"+side);button.disabled=true;button.textContent="Menyimpan...";message(`Menyimpan ${rows.length} nama hanya untuk ${sideLabel(side)} · ${platformName}...`);
+ const button=$("applyBulkNames"+side);button.disabled=true;button.textContent="Saving...";message(`Saving ${rows.length} names for the ${sideLabel(side)} · ${platformName}...`);
  try{
   const {error}=await sb.from("seat_assignments").upsert(rows,{onConflict:"work_date,shift,seat_code"});
   if(error)throw error;
   $("bulkEmployeeNames"+side).value="";$("bulkEmployeeFile"+side).value="";
   await loadAssignments();
-  $("bulkEmployeeSummary"+side).textContent=`Berhasil memasukkan ${rows.length} nama ke ${sideLabel(side)} · platform ${platformName} · ${date} · shift ${shift}.${duplicates?` ${duplicates} nama duplikat dilewati.`:""}`;
+  $("bulkEmployeeSummary"+side).textContent=`Successfully assigned ${rows.length} names to the ${sideLabel(side)} · platform ${platformName} · ${date} · shift ${shift}.${duplicates?` ${duplicates} duplicate names were skipped.`:""}`;
   $("bulkEmployeePreview"+side).classList.add("hidden");
-  message(`${rows.length} nama berhasil disimpan hanya di ${sideLabel(side)} untuk ${platformName}`);
+  message(`${rows.length} nama berhasil disimpan side: only di ${sideLabel(side)} untuk ${platformName}`);
  }catch(error){
-  message("Gagal menyimpan daftar nama: "+error.message);
-  alert("Gagal menyimpan daftar nama: "+error.message);
- }finally{button.textContent=side==="L"?"Isi Sisi Kiri":"Isi Sisi Kanan";updateBulkSummary(side)}
+  message("Failed menyimpan daftar nama: "+error.message);
+  alert("Failed menyimpan daftar nama: "+error.message);
+ }finally{button.textContent=side==="L"?"Fill Left Side":"Fill Right Side";updateBulkSummary(side)}
 }
 function renderSeats(side,tableCount){
  const target=$(side==="L"?"leftRows":"rightRows");
@@ -3257,7 +3257,7 @@ function renderSeats(side,tableCount){
  const bottomPcs=Array.from({length:perFace},(_,i)=>perFace*2-i);
  const seatCode=(r,t,pc)=>is8?`F8-${side}-R${r}-T${t}-PC${pc}`:`${side}-R${r}-T${t}-PC${pc}`;
  target.innerHTML=Array.from({length:rowCount},(_,ri)=>{
-  // Visual row order is reversed: BARIS 1 is physically at the bottom.
+  // Visual row order is reversed: ROW 1 is physically at the bottom.
   // Seat codes remain tied to their original row numbers, so saved assignments are preserved.
   const r=rowCount-ri;
   const desks=Array.from({length:deskCount},(_,ti)=>{
@@ -3266,17 +3266,17 @@ function renderSeats(side,tableCount){
     const id=seatCode(r,t,pc),v=assignments[id]||{};
     return `<div class="seat ${v.employee_name?"occupied":""} ${platformColorClass(v.platform)}" data-seat="${escapeAttr(id)}">
      <div class="seat-head"><span>${side==="L"?"K":"Kn"}${t} · R${r}</span><span>PC ${pc}</span></div>
-     <input type="text" class="seat-platform-input" data-field="platform" aria-label="Platform kursi ${escapeAttr(id)}" placeholder="Nama platform" value="${escapeAttr(v.platform||"")}" autocomplete="off" ${canEditSeats()&&seatPlatformEditMode?"":"disabled"}>
-     <textarea data-field="employee_name" rows="2" placeholder="Nama karyawan" ${canEditSeats()?"":"disabled"}>${escapeHtml(v.employee_name||"")}</textarea>
+     <input type="text" class="seat-platform-input" data-field="platform" aria-label="Platform kursi ${escapeAttr(id)}" placeholder="Platform name" value="${escapeAttr(v.platform||"")}" autocomplete="off" ${canEditSeats()&&seatPlatformEditMode?"":"disabled"}>
+     <textarea data-field="employee_name" rows="2" placeholder="Employee name" ${canEditSeats()?"":"disabled"}>${escapeHtml(v.employee_name||"")}</textarea>
     </div>`;
    };
    const deskLabel = deskCount - t + 1;
-return `<div class="desk"><div class="desk-title">Meja ${side==="L"?"Kiri":"Kanan"} ${deskLabel}</div><div class="facing">
-    <div class="face-label">BARIS ATAS</div><div class="seats" style="grid-template-columns:repeat(${perFace},minmax(155px,1fr))">${topPcs.map(makeSeat).join("")}</div>
-    <div class="divider"></div><div class="face-label">BARIS BAWAH</div><div class="seats" style="grid-template-columns:repeat(${perFace},minmax(155px,1fr))">${bottomPcs.map(makeSeat).join("")}</div>
+return `<div class="desk"><div class="desk-title">Desk ${side==="L"?"Kiri":"Kanan"} ${deskLabel}</div><div class="facing">
+    <div class="face-label">TOP ROW</div><div class="seats" style="grid-template-columns:repeat(${perFace},minmax(155px,1fr))">${topPcs.map(makeSeat).join("")}</div>
+    <div class="divider"></div><div class="face-label">BOTTOM ROW</div><div class="seats" style="grid-template-columns:repeat(${perFace},minmax(155px,1fr))">${bottomPcs.map(makeSeat).join("")}</div>
    </div></div>`;
   }).join("");
-  return `<div class="row-seats"><div class="row-label">BARIS ${r}</div><div class="desk-grid ${side==="R"?"right":""}" style="grid-template-columns:repeat(${deskCount},minmax(525px,1fr))">${desks}</div></div>`;
+  return `<div class="row-seats"><div class="row-label">ROW ${r}</div><div class="desk-grid ${side==="R"?"right":""}" style="grid-template-columns:repeat(${deskCount},minmax(525px,1fr))">${desks}</div></div>`;
  }).join("");
  target.querySelectorAll("[data-seat]").forEach(card=>applyPlatformColor(card,assignments[card.dataset.seat]?.platform||""));
  target.querySelectorAll("[data-seat] [data-field]").forEach(el=>{
@@ -3301,7 +3301,7 @@ return `<div class="desk"><div class="desk-title">Meja ${side==="L"?"Kiri":"Kana
      delete pendingSeatPlatformEdits[id];
      message("Platform "+id+" tersimpan otomatis dan tersinkron ke kedua shift.");
     }catch(error){
-     message("Gagal menyimpan "+id+": "+(error?.message||error));
+     message("Failed menyimpan "+id+": "+(error?.message||error));
      alert("Perubahan platform belum tersimpan. Jangan tutup halaman; coba edit/simpan kembali.\\n\\n"+(error?.message||""));
     }finally{
      el.disabled=!seatPlatformEditMode;
@@ -3324,15 +3324,15 @@ async function saveSeat(id){
  if(!canEditSeats())return false;
  const v=assignments[id]||{};
  if(String(v.platform||"").trim().toUpperCase()==="OFF"){
-  message("Pilihan OFF tidak diperbolehkan. Kosongkan kolom platform atau masukkan nama platform.");
+  message("OFF is not allowed. Clear the platform field or enter a platform name.");
   alert("Platform OFF tidak diperbolehkan. Silakan kosongkan kolom atau masukkan nama platform yang benar.");
   return false;
  }
  const payload={work_date:HARMONY_FIXED_LAYOUT_DATE,shift:$("workShift").value,seat_code:id,employee_name:v.employee_name||"",platform:v.platform||"",updated_by:currentUser.id};
- message("Menyimpan...");
+ message("Saving...");
  const {error}=await sb.from("seat_assignments").upsert(payload,{onConflict:"work_date,shift,seat_code"});
- if(error){message("Gagal simpan: "+error.message);return false}
- message("Tersimpan online");updateStats();renderBulkPlatformOptions();updateBulkSummary();return true;
+ if(error){message("Failed simpan: "+error.message);return false}
+ message("Saved online");updateStats();renderBulkPlatformOptions();updateBulkSummary();return true;
 }
 function updateStats(){
  const vals=Object.values(assignments),present=vals.filter(v=>(v.employee_name||"").trim()).length;
@@ -3352,27 +3352,27 @@ async function dashboard(){
  $("dashPercent").textContent=(TOTAL?(present/TOTAL*100).toFixed(1):"0.0")+"%";
  const map={};rows.forEach(x=>{if((x.employee_name||"").trim()&&(x.platform||"").trim())map[x.platform]=(map[x.platform]||0)+1});
  $("dashPlatforms").textContent=Object.keys(map).length;
- $("platformSummary").innerHTML=Object.keys(map).length?`<table class="table"><thead><tr><th>Platform</th><th>Total hadir</th></tr></thead><tbody>${Object.entries(map).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,c])=>`<tr><td>${escapeHtml(n)}</td><td><b>${c}</b></td></tr>`).join("")}</tbody></table>`:"Belum ada data hadir untuk tanggal dan shift ini.";
+ $("platformSummary").innerHTML=Object.keys(map).length?`<table class="table"><thead><tr><th>Platform</th><th>Total present</th></tr></thead><tbody>${Object.entries(map).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,c])=>`<tr><td>${escapeHtml(n)}</td><td><b>${c}</b></td></tr>`).join("")}</tbody></table>`:"No attendance data for this date and shift.";
 }
 function renderEmployees(){
  const q=$("employeeSearch").value.toLowerCase(),filter=$("employeeStatus").value;
  const list=employees.filter(e=>(filter==="all"||e.active)&&(`${e.full_name} ${e.employee_code} ${e.team||""}`).toLowerCase().includes(q));
- $("employeeBody").innerHTML=list.map(e=>`<tr><td>${escapeHtml(e.employee_code)}</td><td>${escapeHtml(e.full_name)}</td><td>${escapeHtml(e.team||"-")}</td><td>${e.active?"Aktif":"Nonaktif"}</td><td class="actions">${canManageEmployees()?`<button class="small" data-edit="${e.id}">Edit</button><button class="small danger" data-toggle="${e.id}">${e.active?"Nonaktifkan":"Aktifkan"}</button>`:"Read only"}</td></tr>`).join("");
+ $("employeeBody").innerHTML=list.map(e=>`<tr><td>${escapeHtml(e.employee_code)}</td><td>${escapeHtml(e.full_name)}</td><td>${escapeHtml(e.team||"-")}</td><td>${e.active?"Active":"Inactive"}</td><td class="actions">${canManageEmployees()?`<button class="small" data-edit="${e.id}">Edit</button><button class="small danger" data-toggle="${e.id}">${e.active?"Deactivate":"Activate"}</button>`:"Read only"}</td></tr>`).join("");
  $("employeeBody").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editEmployee(b.dataset.edit));
  $("employeeBody").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggleEmployee(b.dataset.toggle));
 }
 async function addEmployee(){
- const code=prompt("ID karyawan:");if(!code)return;
- const name=prompt("Nama lengkap karyawan:");if(!name)return;
- const team=prompt("Tim / departemen (opsional):")||"";
+ const code=prompt("Employee ID:");if(!code)return;
+ const name=prompt("Employee full name:");if(!name)return;
+ const team=prompt("Team / departemen (opsional):")||"";
  const {error}=await sb.from("employees").insert({employee_code:code.trim(),full_name:name.trim(),team,active:true});
- if(error){alert("Gagal: "+error.message);return}await loadEmployees();
+ if(error){alert("Failed: "+error.message);return}await loadEmployees();
 }
 async function editEmployee(id){
  const e=employees.find(x=>x.id===id);if(!e)return;
- const name=prompt("Nama karyawan:",e.full_name);if(name===null)return;
- const team=prompt("Tim / departemen:",e.team||"");if(team===null)return;
- const code=prompt("ID karyawan:",e.employee_code);if(code===null)return;
+ const name=prompt("Employee name:",e.full_name);if(name===null)return;
+ const team=prompt("Team / departemen:",e.team||"");if(team===null)return;
+ const code=prompt("Employee ID:",e.employee_code);if(code===null)return;
  const {error}=await sb.from("employees").update({full_name:name.trim(),team:team.trim(),employee_code:code.trim()}).eq("id",id);
  if(error)alert(error.message);else await loadEmployees();
 }
@@ -3390,24 +3390,24 @@ async function callUserManager(payload){
 function setUserMessage(text){$("userAccountMessage").textContent=text}
 async function loadUserAccounts(){
  if(!canManageUsers())return;
- setUserMessage("Memuat daftar akun...");
- $("userAccountBody").innerHTML='<tr><td colspan="5">Memuat...</td></tr>';
+ setUserMessage("Loading account list...");
+ $("userAccountBody").innerHTML='<tr><td colspan="5">Loading...</td></tr>';
  try{
   const result=await callUserManager({action:"list"});
   managedUsers=result.users||[];
   renderUserAccounts();
-  setUserMessage(`Berhasil memuat ${managedUsers.length} akun.`);
+  setUserMessage(`Successfully loaded ${managedUsers.length} accounts.`);
  }catch(error){
-  $("userAccountBody").innerHTML='<tr><td colspan="5">Daftar akun belum tersedia. Pastikan Edge Function manage-users sudah dipasang.</td></tr>';
+  $("userAccountBody").innerHTML='<tr><td colspan="5">Account list belum tersedia. Pastikan Edge Function manage-users sudah dipasang.</td></tr>';
   setUserMessage(error.message);
  }
 }
 function renderUserAccounts(){
  const body=$("userAccountBody");
- if(!managedUsers.length){body.innerHTML='<tr><td colspan="5">Belum ada akun untuk ditampilkan.</td></tr>';return}
+ if(!managedUsers.length){body.innerHTML='<tr><td colspan="5">There are no accounts to display.</td></tr>';return}
  body.innerHTML=managedUsers.map(u=>{
-  const active=!u.banned_until||new Date(u.banned_until).getTime()<Date.now();
-  return `<tr><td>${escapeHtml(u.full_name||"-")}</td><td>${escapeHtml(u.email||"-")}</td><td>${escapeHtml((u.role||"-" ).toUpperCase())}</td><td>${active?"Aktif":"Dinonaktifkan"}</td><td class="actions"><button data-user-edit="${escapeAttr(u.id)}">Edit</button><button class="danger" data-user-toggle="${escapeAttr(u.id)}" data-active="${active?"1":"0"}">${active?"Nonaktifkan":"Aktifkan"}</button></td></tr>`;
+  const active=!u.banned_until||new Date(u.banned_until).getTeame()<Date.now();
+  return `<tr><td>${escapeHtml(u.full_name||"-")}</td><td>${escapeHtml(u.email||"-")}</td><td>${escapeHtml((u.role||"-" ).toUpperCase())}</td><td>${active?"Aktif":"Deactivated"}</td><td class="actions"><button data-user-edit="${escapeAttr(u.id)}">Edit</button><button class="danger" data-user-toggle="${escapeAttr(u.id)}" data-active="${active?"1":"0"}">${active?"Deactivate":"Activate"}</button></td></tr>`;
  }).join("");
  body.querySelectorAll("[data-user-edit]").forEach(b=>b.onclick=()=>editManagedUser(b.dataset.userEdit));
  body.querySelectorAll("[data-user-toggle]").forEach(b=>b.onclick=()=>toggleManagedUser(b.dataset.userToggle,b.dataset.active==="1"));
@@ -3417,25 +3417,25 @@ async function createManagedUser(){
  const email=$("newUserEmail").value.trim();
  const password=$("newUserPassword").value;
  const role=canAdmin()?$("newUserRole").value:"expat";
- if(!full_name||!email||!password){setUserMessage("Isi nama, email, dan password awal.");return}
- if(password.length<8){setUserMessage("Password awal minimal 8 karakter.");return}
+ if(!full_name||!email||!password){setUserMessage("Enter a name, email, and initial password.");return}
+ if(password.length<8){setUserMessage("Initial password minimal 8 karakter.");return}
  const btn=$("createUserBtn");btn.disabled=true;setUserMessage("Membuat akun...");
  try{
   await callUserManager({action:"create",full_name,email,password,role});
   $("newUserName").value="";$("newUserEmail").value="";$("newUserPassword").value="";
-  await loadUserAccounts();setUserMessage("Akun berhasil dibuat. User dapat login menggunakan email dan password awal.");
+  await loadUserAccounts();setUserMessage("Account created successfully. The user can sign in using the email and initial password.");
  }catch(error){setUserMessage(error.message)}finally{btn.disabled=false}
 }
 async function editManagedUser(id){
  const u=managedUsers.find(x=>x.id===id);if(!u)return;
- const full_name=prompt("Nama lengkap:",u.full_name||"");if(full_name===null)return;
- const email=prompt("Email login:",u.email||"");if(email===null)return;
+ const full_name=prompt("Full name:",u.full_name||"");if(full_name===null)return;
+ const email=prompt("Login email:",u.email||"");if(email===null)return;
  let role=u.role||"expat";
  if(canAdmin()){
   const nextRole=prompt("Role (admin / tl / expat):",role);if(nextRole===null)return;role=nextRole.trim().toLowerCase();
  }
  const password=prompt("Password baru (kosongkan jika tidak ingin mengganti):","");if(password===null)return;
- if(!["admin","tl","expat"].includes(role)){setUserMessage("Role harus admin, tl, atau expat.");return}
+ if(!["admin","tl","expat"].includes(role)){setUserMessage("Role must be admin, tl, or expat.");return}
  if(password&&password.length<8){setUserMessage("Password baru minimal 8 karakter.");return}
  try{
   await callUserManager({action:"update",id,full_name:full_name.trim(),email:email.trim(),role,...(password?{password}:{})});
@@ -3444,7 +3444,7 @@ async function editManagedUser(id){
 }
 async function toggleManagedUser(id,isActive){
  const u=managedUsers.find(x=>x.id===id);if(!u)return;
- if(id===currentUser.id){setUserMessage("Kamu tidak dapat menonaktifkan akun yang sedang digunakan.");return}
+ if(id===currentUser.id){setUserMessage("You cannot deactivate the account currently in use.");return}
  const action=isActive?"menonaktifkan":"mengaktifkan";
  if(!confirm(`Yakin ingin ${action} akun ${u.email}?`))return;
  try{
@@ -3471,11 +3471,11 @@ function previewFloor8Plan(){
   renderSeats("L",c.leftTables);renderSeats("R",c.rightTables);updateStats();renderBulkPlatformOptions();updateBulkSummary();
  }
  const left=c.depthRows*c.leftTables*c.seatsPerFace*2,right=c.depthRows*c.rightTables*c.seatsPerFace*2;
- $("floor8PlanStatus").textContent=`Preview denah: ${left+right} kursi · Sisi Kiri ${left} kursi · Sisi Kanan ${right} kursi. Susunan ini belum tersimpan online. Klik Simpan denah Lantai 8 untuk menerapkannya.`;
+ $("floor8PlanStatus").textContent=`Layout preview: ${left+right} seats · Left Side ${left} seats · Right Side ${right} seats. This arrangement has not been saved online. Click Save Floor 8 Layout to apply it.`;
 }
 $("previewFloor8Plan").onclick=previewFloor8Plan;
 $("saveFloor8Plan").onclick=saveFloor8Plan;
-$("resetFloor8Plan").onclick=()=>{if(!confirm("Kembalikan contoh awal Lantai 8: 5 baris, 1 meja kiri, 1 meja kanan (2 meja melintang), 3 kursi atas dan 3 kursi bawah per meja?"))return;floor8Config={...FLOOR8_DEFAULT};syncFloor8Inputs();previewFloor8Plan();};
+$("resetFloor8Plan").onclick=()=>{if(!confirm("Restore the Floor 8 default example: 5 rows, 1 desk on the left, 1 desk on the right (2 desks across), 3 seats above and 3 seats below each desk?"))return;floor8Config={...FLOOR8_DEFAULT};syncFloor8Inputs();previewFloor8Plan();};
 $("singleEntryMode").onclick=()=>setEntryMode("single");
 $("bulkEntryMode").onclick=()=>setEntryMode("bulk");
 ["L","R"].forEach(side=>{
@@ -3494,7 +3494,7 @@ $("bulkEntryMode").onclick=()=>setEntryMode("bulk");
     return index===0&&/^(nama|name|employee_name|full_name)$/i.test(first)?"":first;
    }).filter(Boolean);
    $("bulkEmployeeNames"+side).value=names.join("\n");updateBulkSummary(side);
-  }catch(error){alert("File tidak dapat dibaca: "+error.message)}
+  }catch(error){alert("Unable to read file: "+error.message)}
  });
 });
 $("addPlatformBtn").onclick=addPlatform;
@@ -3529,41 +3529,41 @@ $("workShift").onchange=async()=>{
 };
 $("reloadBtn").onclick=loadAssignments;$("printBtn").onclick=()=>window.print();
 function setSeatPlatformEditMode(enabled){
- if(!canEditSeats()){alert("Kamu tidak memiliki akses untuk mengedit platform.");return}
+ if(!canEditSeats()){alert("You do not have permission to edit platforms.");return}
  seatPlatformEditMode=!!enabled;
  document.querySelectorAll("#leftRows .seat-platform-input,#rightRows .seat-platform-input").forEach(input=>input.disabled=!seatPlatformEditMode);
  $("editSeatPlatformsBtn").disabled=seatPlatformEditMode;
  $("saveSeatPlatformsBtn").disabled=!seatPlatformEditMode;
- $("editSeatPlatformsBtn").textContent=seatPlatformEditMode?"Sedang edit...":"Edit platform";
+ $("editSeatPlatformsBtn").textContent=seatPlatformEditMode?"Editing...":"Edit platform";
 }
 $("editSeatPlatformsBtn").onclick=()=>setSeatPlatformEditMode(true);
 $("saveSeatPlatformsBtn").onclick=async()=>{
  const ids=Object.keys(pendingSeatPlatformEdits);
  const offSeat=ids.find(id=>String(pendingSeatPlatformEdits[id]||"").trim().toUpperCase()==="OFF");
  if(offSeat){
-  alert("Platform OFF tidak diperbolehkan (kursi "+offSeat+"). Kosongkan kolom atau masukkan nama platform lain.");
+  alert("Platform OFF is not allowed (seat "+offSeat+"). Emptykan kolom atau masukkan nama platform lain.");
   return;
  }
  const btn=$("saveSeatPlatformsBtn");
- btn.disabled=true;btn.textContent="Menyimpan...";
+ btn.disabled=true;btn.textContent="Saving...";
  try{
   for(const id of ids){
    assignments[id] ||= {seat_code:id,employee_name:"",platform:""};
    assignments[id].platform=pendingSeatPlatformEdits[id];
    const saved=await saveSeat(id);
-   if(!saved)throw new Error("Gagal menyimpan platform pada kursi "+id);
+   if(!saved)throw new Error("Failed to save platform for seat "+id);
    delete pendingSeatPlatformEdits[id];
   }
   setSeatPlatformEditMode(false);
   renderSeats("L",activeFloor==="8"?floor8Config.leftTables:3);
   renderSeats("R",activeFloor==="8"?floor8Config.rightTables:2);
   updateStats();
-  message(ids.length?`Berhasil menyimpan ${ids.length} perubahan platform.`:"Tidak ada perubahan platform untuk disimpan.");
+  message(ids.length?`Successfully saved ${ids.length} perubahan platform.`:"There are no platform changes to save.");
  }catch(error){
-  alert("Sebagian perubahan belum berhasil disimpan: "+error.message);
+  alert("Some changes could not be saved: "+error.message);
   btn.disabled=false;
  }finally{
-  btn.textContent="Done Edit & Simpan";
+  btn.textContent="Done Editing & Save";
   btn.disabled=!seatPlatformEditMode;
  }
 };
@@ -3573,7 +3573,7 @@ $("createUserBtn").onclick=createManagedUser;
 $("refreshUsersBtn").onclick=loadUserAccounts;
 $("employeeSearch").oninput=renderEmployees;$("employeeStatus").onchange=renderEmployees;
 if(sb){sb.auth.getSession().then(({data})=>{if(data.session)startSession(data.session.user)});sb.auth.onAuthStateChange((_event,session)=>{if(!session){currentUser=null;setApp(false)}})}
-else{showLoginMessage("Mode online belum aktif. Lengkapi konfigurasi Supabase pada file index.html.")}
+else{showLoginMessage("Online mode is not active. Complete the Supabase configuration in the index.html file.")}
 </script>
 
 
@@ -3588,8 +3588,8 @@ else{showLoginMessage("Mode online belum aktif. Lengkapi konfigurasi Supabase pa
   toggle.className='no-print';
   toggle.setAttribute('aria-controls','workspace-navigation');
   toggle.setAttribute('aria-expanded','true');
-  toggle.title='Sembunyikan menu Workspace';
-  toggle.innerHTML='<span class="workspace-toggle-icon" aria-hidden="true">☰</span><span class="workspace-toggle-text">Sembunyikan menu</span>';
+  toggle.title='Hide Workspace menu';
+  toggle.innerHTML='<span class="workspace-toggle-icon" aria-hidden="true">☰</span><span class="workspace-toggle-text">Hide menu</span>';
   nav.id='workspace-navigation';
   nav.insertBefore(toggle,nav.firstChild);
   nav.querySelectorAll('button[data-tab]').forEach(function(button){
@@ -3599,9 +3599,9 @@ else{showLoginMessage("Mode online belum aktif. Lengkapi konfigurasi Supabase pa
   toggle.addEventListener('click',function(){
     const collapsed=app.classList.toggle('workspace-collapsed');
     toggle.setAttribute('aria-expanded',String(!collapsed));
-    toggle.title=collapsed?'Tampilkan menu Workspace':'Sembunyikan menu Workspace';
+    toggle.title=collapsed?'Show Workspace menu':'Hide Workspace menu';
     toggle.querySelector('.workspace-toggle-icon').textContent=collapsed?'☷':'☰';
-    toggle.querySelector('.workspace-toggle-text').textContent=collapsed?'Tampilkan menu':'Sembunyikan menu';
+    toggle.querySelector('.workspace-toggle-text').textContent=collapsed?'Show menu':'Hide menu';
   });
 })();
 </script>
@@ -3832,23 +3832,23 @@ main#appScreen{background:transparent!important;color:var(--harmony-ink)!importa
  tools.id="platformSideQuantityTools";
  tools.innerHTML=`
   <section class="side-add-card left">
-   <h3 style="margin:0 0 10px">Tambah platform — SISI KIRI</h3>
+   <h3 style="margin:0 0 10px">Add platform — LEFT SIDE</h3>
    <div class="side-add-fields">
-    <div><label for="sidePlatformNameL">Nama platform</label><input id="sidePlatformNameL" placeholder="Contoh: ZANE-3"></div>
-    <div><label for="sidePlatformQtyL">Jumlah orang</label><input id="sidePlatformQtyL" type="number" min="1" step="1" value="1"></div>
-    <button id="sidePlatformAddL" class="primary" type="button">+ Tambah kiri</button>
+    <div><label for="sidePlatformNameL">Platform name</label><input id="sidePlatformNameL" placeholder="Example: ZANE-3"></div>
+    <div><label for="sidePlatformQtyL">Number of people</label><input id="sidePlatformQtyL" type="number" min="1" step="1" value="1"></div>
+    <button id="sidePlatformAddL" class="primary" type="button"> + Add Left</button>
    </div>
-   <p class="muted side-add-help">Masukkan nama platform dan jumlah orang. Sistem mengisi kursi kosong di sisi kiri terlebih dahulu.</p>
+   <p class="muted side-add-help">Enter a platform name and number of people. The system fills empty seats on the left side first.</p>
    <p id="sidePlatformMessageL" class="muted" aria-live="polite"></p>
   </section>
   <section class="side-add-card right">
-   <h3 style="margin:0 0 10px">Tambah platform — SISI KANAN</h3>
+   <h3 style="margin:0 0 10px">Add platform — RIGHT SIDE</h3>
    <div class="side-add-fields">
-    <div><label for="sidePlatformNameR">Nama platform</label><input id="sidePlatformNameR" placeholder="Contoh: ZANE-3"></div>
-    <div><label for="sidePlatformQtyR">Jumlah orang</label><input id="sidePlatformQtyR" type="number" min="1" step="1" value="1"></div>
-    <button id="sidePlatformAddR" type="button">+ Tambah kanan</button>
+    <div><label for="sidePlatformNameR">Platform name</label><input id="sidePlatformNameR" placeholder="Example: ZANE-3"></div>
+    <div><label for="sidePlatformQtyR">Number of people</label><input id="sidePlatformQtyR" type="number" min="1" step="1" value="1"></div>
+    <button id="sidePlatformAddR" type="button"> + Add Right</button>
    </div>
-   <p class="muted side-add-help">Masukkan nama platform dan jumlah orang. Sistem mengisi kursi kosong di sisi kanan terlebih dahulu.</p>
+   <p class="muted side-add-help">Enter a platform name and number of people. The system fills empty seats on the right side first.</p>
    <p id="sidePlatformMessageR" class="muted" aria-live="polite"></p>
   </section>`;
  mapTools.parentNode.insertBefore(tools,mapTools);
@@ -3860,19 +3860,19 @@ main#appScreen{background:transparent!important;color:var(--harmony-ink)!importa
   const btn=document.getElementById("sidePlatformAdd"+suffix);
   const name=(nameEl.value||"").trim();
   const qty=Number(qtyEl.value);
-  if(!canAdmin()){alert("Hanya Admin yang dapat menambahkan platform.");return}
-  if(!name){msg.textContent="Isi nama platform terlebih dahulu.";nameEl.focus();return}
-  if(!Number.isInteger(qty)||qty<1){msg.textContent="Jumlah orang harus berupa angka minimal 1.";qtyEl.focus();return}
+  if(!canAdmin()){alert("Only Admins can add platforms.");return}
+  if(!name){msg.textContent="Enter a platform name first.";nameEl.focus();return}
+  if(!Number.isInteger(qty)||qty<1){msg.textContent="The number of people must be a number of at least 1.";qtyEl.focus();return}
 
   const sideCode=side==="L"?"L":"R";
   const available=seats.filter(seat=>seat.side===sideCode && !String(assignments[seat.id]?.platform||"").trim());
   if(available.length<qty){
-   msg.textContent=`Kursi kosong di sisi ${side==="L"?"kiri":"kanan"} hanya ${available.length}. Tidak ada data yang diubah.`;
+   msg.textContent=`There are only ${available.length} empty seats on the ${side==="L"?"left":"right"} side. No data was changed.`;
    return;
   }
 
-  btn.disabled=true;const oldText=btn.textContent;btn.textContent="Menyimpan...";
-  msg.textContent="Memeriksa katalog platform...";
+  btn.disabled=true;const oldText=btn.textContent;btn.textContent="Saving...";
+  msg.textContent="Checking platform catalog...";
   try{
    let platform=platforms.find(x=>String(x.name).toLowerCase()===name.toLowerCase());
    if(!platform){
@@ -3909,11 +3909,11 @@ main#appScreen{background:transparent!important;color:var(--harmony-ink)!importa
    updateStats();
    renderBulkPlatformOptions();
    updateBulkSummary();
-   msg.textContent=`Berhasil: ${name} ditambahkan ke ${qty} kursi kosong di sisi ${side==="L"?"kiri":"kanan"}.`;
+   msg.textContent=`Success: ${name} was added to ${qty} empty seats on the ${side==="L"?"left":"right"} side.`;
    nameEl.value="";
    qtyEl.value="1";
   }catch(error){
-   msg.textContent="Gagal menyimpan: "+error.message;
+   msg.textContent="Failed to save: "+error.message;
   }finally{
    btn.disabled=false;btn.textContent=oldText;
   }
@@ -4804,14 +4804,14 @@ html body #appScreen #seatingPanel .layout-wrap::before {
 </style>
 
 
-<!-- Removed automatic cross-shift platform mirroring: Pagi and Malam save independently. -->
+<!-- Removed automatic cross-shift platform mirroring: Morning and Night save independently. -->
 <script id="harmony-daily-persistence-and-save-v1">
 (function(){
  const saveButton=document.getElementById("saveWholeLayoutBtn");
 
  async function saveWholeLayout(){
   if(!currentUser || !canEditSeats()){
-   message("Kamu tidak memiliki akses untuk menyimpan denah.");
+   message("You do not have permission to save the layout.");
    return;
   }
   if(Object.keys(pendingSeatPlatformEdits).length){
@@ -4836,27 +4836,27 @@ html body #appScreen #seatingPanel .layout-wrap::before {
    }));
 
   if(!rows.length){
-   message("Belum ada data kursi untuk disimpan.");
+   message("There is no seat data to save.");
    return;
   }
 
   saveButton.disabled=true;
   const oldText=saveButton.textContent;
-  saveButton.textContent="Menyimpan...";
-  message("Menyimpan seluruh denah...");
+  saveButton.textContent="Saving...";
+  message("Saving the entire layout...");
   try{
    const {error}=await sb.from("seat_assignments")
     .upsert(rows,{onConflict:"work_date,shift,seat_code"});
    if(error)throw error;
 
-   // Shift Pagi dan Malam disimpan secara independen. Tidak ada penyalinan ke shift lain.
+   // Morning and Night shifts are saved independently. No data is copied to the other shift.
 
    Object.keys(pendingSeatPlatformEdits).forEach(id=>delete pendingSeatPlatformEdits[id]);
    if(seatPlatformEditMode)setSeatPlatformEditMode(false);
-   message(`Berhasil menyimpan ${rows.length} data kursi untuk shift ${shift} saja. Shift lainnya tidak diubah.`);
+   message(`Successfully saved ${rows.length} seat records for the ${shift} shift only. The other shift was not changed.`);
   }catch(error){
-   message("Gagal menyimpan denah: "+(error?.message||error));
-   alert("Denah belum berhasil disimpan. Periksa koneksi internet lalu coba Simpan denah lagi.\n\n"+(error?.message||""));
+   message("Failed to save layout: "+(error?.message||error));
+   alert("The layout could not be saved. Check your internet connection and try Save Layout again.\n\n"+(error?.message||""));
   }finally{
    saveButton.disabled=false;
    saveButton.textContent=oldText;
@@ -4887,22 +4887,22 @@ html body #appScreen #seatingPanel .layout-wrap::before {
   if(!button) return;
   button.addEventListener('click', async function(){
     if(typeof pendingSeatPlatformEdits!=='undefined' && Object.keys(pendingSeatPlatformEdits).length){
-      alert('Masih ada perubahan platform yang belum disimpan. Klik Done Edit & Simpan terlebih dahulu, lalu Simpan PDF.');
+      alert('There are unsaved platform changes. Click Done Editing & Save first, then Save PDF.');
       return;
     }
     const panel=document.getElementById('seatingPanel');
     const source=panel?.querySelector('.layout-wrap');
     if(!panel || panel.classList.contains('hidden') || !source){
-      alert('Buka tab Seating arrangement terlebih dahulu.');
+      alert('Open the Seating Arrangement tab first.');
       return;
     }
     if(typeof html2pdf==='undefined'){
-      alert('Fitur PDF belum berhasil dimuat. Periksa koneksi internet lalu coba lagi.');
+      alert('The PDF feature could not be loaded. Check your internet connection and try again.');
       return;
     }
     const oldText=button.textContent;
     button.disabled=true;
-    button.textContent='Membuat PDF...';
+    button.textContent='Creating PDF...';
     let stage;
     try{
       stage=document.createElement('div');
@@ -4947,7 +4947,7 @@ html body #appScreen #seatingPanel .layout-wrap::before {
       const pageWidth=widthPx*mmPerPx+margin*2;
       const pageHeight=heightPx*mmPerPx+margin*2;
       const shift=(document.getElementById('workShift')?.value||'Shift').replace(/[^a-z0-9_-]/gi,'_');
-      const floor=(document.getElementById('activeFloorSelect')?.value||'Lantai').replace(/[^a-z0-9_-]/gi,'_');
+      const floor=(document.getElementById('activeFloorSelect')?.value||'Floor').replace(/[^a-z0-9_-]/gi,'_');
       const opt={
         margin:margin,
         filename:'Harmony_Seating_'+floor+'_'+shift+'.pdf',
@@ -4959,7 +4959,7 @@ html body #appScreen #seatingPanel .layout-wrap::before {
       await html2pdf().set(opt).from(stage).save();
     }catch(err){
       console.error('PDF export failed:',err);
-      alert('PDF belum berhasil dibuat: '+(err?.message||err));
+      alert('The PDF could not be created: '+(err?.message||err));
     }finally{
       if(stage?.parentNode) stage.parentNode.removeChild(stage);
       button.disabled=false;
