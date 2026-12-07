@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="harmony-data-persistence" content="PERMANENT: NEVER RESET DATA WHEN THE DATE CHANGES; KEEP MORNING AND NIGHT SEPARATE">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2418,17 +2420,18 @@ table td{color:#344247!important}
    <p id="floorAttendanceHint" class="muted">Floor 9 · Operations: enter employee names in available seats. Any entered name is automatically counted as present for the selected date and shift.</p>
    <p id="floorCarryForwardHint" class="muted" style="margin-top:6px"><b>Copy daily layout — Floor 9:</b> If the selected date and shift have no data, the app will copy names, platforms, and seat positions from the previous calendar date for the same shift and floor. Floor 8 and Floor 9 data remain separate.</p>
    <div id="floor8Planner" class="floor8-planner hidden no-print">
-    <div class="toolbar" style="justify-content:space-between;align-items:center"><div><div class="floor8-planning-tag">Planning · Not final</div><h3>Configure desk layout — Floor 8</h3><p class="muted" style="margin:0">Enter temporary dimensions. The layout will be generated automatically and can be adjusted once the floor dimensions are confirmed.</p></div><span class="status">Flexible configuration</span></div>
+    <div class="toolbar" style="justify-content:space-between;align-items:center"><div><div class="floor8-planning-tag">Planning · Not final</div><h3>Configure desk layout — Floor 8</h3><p class="muted" style="margin:0">Floor 8 uses the fixed 9-row arrangement: 3 desks on every left-side row; 2 desks on right-side rows 1–5 and 3 desks on rows 6–9.</p></div><span class="status">Flexible configuration</span></div>
     <div class="floor8-config-grid">
-     <div class="field"><label for="f8DepthRows">Rows deep</label><input id="f8DepthRows" type="number" min="1" max="30" step="1" value="5"></div>
-     <div class="field"><label for="f8LeftTables">Desks in a row — Left Side</label><input id="f8LeftTables" type="number" min="1" max="10" step="1" value="1"></div>
-     <div class="field"><label for="f8RightTables">Desks in a row — Right Side</label><input id="f8RightTables" type="number" min="1" max="10" step="1" value="1"></div>
-     <div class="field"><label for="f8SeatsPerFace">Seats per side of desk (top/bottom)</label><input id="f8SeatsPerFace" type="number" min="1" max="8" step="1" value="3"></div>
-     <div class="field"><label>Seats per desk</label><input id="f8SeatsPerDeskTotal" value="6 seats (automatic)" readonly></div>
+     <div class="field"><label for="f8DepthRows">Rows deep</label><input id="f8DepthRows" type="number" value="9" readonly></div>
+     <div class="field"><label for="f8LeftTables">Desks per row — Left Side</label><input id="f8LeftTables" type="number" value="3" readonly></div>
+     <div class="field"><label for="f8RightTables">Desks — Right Side (Rows 1–5)</label><input id="f8RightTables" type="number" value="2" readonly></div>
+     <div class="field"><label for="f8RightLateTables">Desks — Right Side (Rows 6–9)</label><input id="f8RightLateTables" type="number" value="3" readonly></div>
+     <div class="field"><label for="f8SeatsPerFace">Seats per side of desk (top/bottom)</label><input id="f8SeatsPerFace" type="number" value="3" readonly></div>
+     <div class="field"><label>Seats per desk</label><input id="f8SeatsPerDeskTotal" value="6 seats (3 top + 3 bottom)" readonly></div>
     </div>
-    <div class="floor8-capacity"><span>Estimated total capacity — Floor 8:</span><b id="f8CapacityValue">150 seats</b><span class="muted" id="f8CapacityBreakdown">Left side 90 · Right side 60</span></div>
+    <div class="floor8-capacity"><span>Estimated total capacity — Floor 8:</span><b id="f8CapacityValue">294 seats</b><span class="muted" id="f8CapacityBreakdown">Left side 162 · Right side 132</span></div>
     <div class="floor8-plan-actions"><button id="previewFloor8Plan" type="button">Update layout preview</button><button id="saveFloor8Plan" type="button" class="primary">Save Floor 8 layout</button><button id="resetFloor8Plan" type="button">Restore default example</button></div>
-    <p id="floor8PlanStatus" class="floor8-plan-status" aria-live="polite">Default example: 1 desk on the left + 1 desk on the right (2 desks across), 5 rows deep, 3 seats above and 3 seats below each desk.</p>
+    <p id="floor8PlanStatus" class="floor8-plan-status" aria-live="polite">Floor 8 layout: 294 seats · Left side 162 · Right side 132 · 6 seats per desk.</p>
     <p class="muted" style="margin:6px 0 0">Floor 8 layout settings are saved online. Floor 8 seats use separate codes, so they do not mix with the 240 seats on Floor 9.</p>
    </div>
    <div class="entry-mode no-print">
@@ -2626,9 +2629,16 @@ const $=id=>document.getElementById(id);
 const today=()=>new Date().toLocaleDateString("en-CA");
 // Permanent key for the seating plan: it never changes at midnight or on a new date.
 // Existing dated records are preserved; the first load migrates the latest saved seat values per shift.
+// NON-NEGOTIABLE DATA-PERSISTENCE RULE:
+// NEVER reset, clear, delete, overwrite, or recreate seating, employee, or platform data
+// because the calendar date changes, a new day starts, the page is refreshed, or a user logs out.
+// Always use the permanent layout key below; never derive it from today's date.
+// Keep Morning and Night data separate. Never let one shift overwrite the other.
+// Data may change ONLY through an authorized user's intentional edit and save action.
+// Do not add daily reset, date-based reset, midnight cleanup, or automatic data-clearing logic.
 const HARMONY_FIXED_LAYOUT_DATE="1900-01-02";
 $("workDate").value=HARMONY_FIXED_LAYOUT_DATE;$("dashDate").value=today();
-const FLOOR8_DEFAULT={depthRows:5,leftTables:1,rightTables:1,seatsPerFace:3};
+const FLOOR8_DEFAULT={depthRows:9,leftTables:3,rightTablesFirstFive:2,rightTablesLastFour:3,seatsPerFace:3};
 const FLOOR8_META_DATE="1900-01-01", FLOOR8_META_SHIFT="Pagi", FLOOR8_META_CODE="__FLOOR8_LAYOUT_CONFIG_V1__";
 let floor8Config={...FLOOR8_DEFAULT};
 let floor8SavedConfig={...FLOOR8_DEFAULT};
@@ -2649,15 +2659,25 @@ let floor9Seats=seatList();
 let seats=floor9Seats;
 let TOTAL=seats.length;
 function safeFloor8Config(value){
- const n=(x,f,min,max)=>Math.max(min,Math.min(max,Math.floor(Number(x)||f)));
- return {depthRows:n(value?.depthRows,FLOOR8_DEFAULT.depthRows,1,30),leftTables:n(value?.leftTables,FLOOR8_DEFAULT.leftTables,1,10),rightTables:n(value?.rightTables,FLOOR8_DEFAULT.rightTables,1,10),seatsPerFace:n(value?.seatsPerFace,FLOOR8_DEFAULT.seatsPerFace,1,8)};
+ // Old Floor 8 settings used one uniform desk count. Replace that old example
+ // with the requested fixed layout, while preserving the new layout thereafter.
+ if(!value||value.rightTablesFirstFive===undefined||value.rightTablesLastFour===undefined){
+  return {...FLOOR8_DEFAULT};
+ }
+ return {...FLOOR8_DEFAULT};
+}
+function floor8TableCount(side,row,config=floor8Config){
+ const c=config||FLOOR8_DEFAULT;
+ if(side==="L")return c.leftTables;
+ return row<=5?c.rightTablesFirstFive:c.rightTablesLastFour;
 }
 function floor8SeatList(config=floor8Config){
  const c=safeFloor8Config(config),list=[];
- // Sama seperti denah Lantai 9: atas kiri→kanan, bawah kanan→kiri.
+ // Floor 8: left has 3 desks in all 9 rows; right has 2 desks in rows 1–5
+ // and 3 desks in rows 6–9. Each desk has 3 top + 3 bottom seats.
  for(let r=1;r<=c.depthRows;r++){
   for(const side of ["L","R"]){
-   const tableCount=side==="L"?c.leftTables:c.rightTables;
+   const tableCount=floor8TableCount(side,r,c);
    for(let t=1;t<=tableCount;t++)for(let pc=1;pc<=c.seatsPerFace;pc++)list.push({id:`F8-${side}-R${r}-T${t}-PC${pc}`,side,row:r,table:t,pc});
    for(let t=tableCount;t>=1;t--)for(let pc=c.seatsPerFace+1;pc<=c.seatsPerFace*2;pc++)list.push({id:`F8-${side}-R${r}-T${t}-PC${pc}`,side,row:r,table:t,pc});
   }
@@ -2690,25 +2710,28 @@ async function loadFloor8Config(){
 function syncFloor8Inputs(){
  if($("f8DepthRows"))$("f8DepthRows").value=floor8Config.depthRows;
  if($("f8LeftTables"))$("f8LeftTables").value=floor8Config.leftTables;
- if($("f8RightTables"))$("f8RightTables").value=floor8Config.rightTables;
+ if($("f8RightTables"))$("f8RightTables").value=floor8Config.rightTablesFirstFive;
+ if($("f8RightLateTables"))$("f8RightLateTables").value=floor8Config.rightTablesLastFour;
  if($("f8SeatsPerFace"))$("f8SeatsPerFace").value=floor8Config.seatsPerFace;
  updateFloor8CapacityPreview();
 }
 function readFloor8Inputs(){
- return safeFloor8Config({depthRows:$("f8DepthRows")?.value,leftTables:$("f8LeftTables")?.value,rightTables:$("f8RightTables")?.value,seatsPerFace:$("f8SeatsPerFace")?.value});
+ return {...FLOOR8_DEFAULT};
 }
 function updateFloor8CapacityPreview(){
  if(!$("f8CapacityValue"))return;
- const c=readFloor8Inputs(),left=c.depthRows*c.leftTables*c.seatsPerFace*2,right=c.depthRows*c.rightTables*c.seatsPerFace*2;
+ const c=FLOOR8_DEFAULT;
+ const left=c.depthRows*c.leftTables*c.seatsPerFace*2;
+ const right=(5*c.rightTablesFirstFive+4*c.rightTablesLastFour)*c.seatsPerFace*2;
  $("f8SeatsPerDeskTotal").value=`${c.seatsPerFace*2} seats (${c.seatsPerFace} top + ${c.seatsPerFace} bottom)`;
  $("f8CapacityValue").textContent=`${left+right} seats`;
- $("f8CapacityBreakdown").textContent=`Left side ${left} · Right side ${right} · ${c.depthRows} rows`; 
+ $("f8CapacityBreakdown").textContent=`Left side ${left} · Right side ${right} · 9 rows`;
 }
 async function saveFloor8Plan(){
  if(!canAdmin()){alert("Only Admins can change the Floor 8 planning layout.");return}
  const next=readFloor8Inputs();
- if(next.leftTables+next.rightTables===0){alert("Add at least one desk on the Left Side or Right Side.");return}
- const maxSeats=next.depthRows*(next.leftTables+next.rightTables)*next.seatsPerFace*2;
+ if(!next.leftTables||!next.rightTablesFirstFive||!next.rightTablesLastFour){alert("The Floor 8 layout must include desks on both sides.");return}
+ const maxSeats=floor8SeatList(next).length;
  if(maxSeats>3000){alert("The layout is too large. The planning limit is 3,000 seats.");return}
  const oldConfig={...floor8SavedConfig};
  const oldCapacity=floor8SeatList(oldConfig).length,newCapacity=floor8SeatList(next).length;
@@ -2736,12 +2759,14 @@ async function saveFloor8Plan(){
 }
 function updateFloorDisplay(){
  const is8=activeFloor==="8",c=floor8Config;
- const leftTables=is8?c.leftTables:3,rightTables=is8?c.rightTables:2,rows=is8?c.depthRows:8,perFace=is8?c.seatsPerFace:3;
- const leftTotal=rows*leftTables*perFace*2,rightTotal=rows*rightTables*perFace*2;
+ const rows=is8?c.depthRows:8,perFace=is8?c.seatsPerFace:3;
+ const leftTables=is8?3:3,rightTables=is8?3:2;
+ const leftTotal=is8?162:rows*leftTables*perFace*2;
+ const rightTotal=is8?132:rows*rightTables*perFace*2;
  const floorName=is8?"Floor 8 · Planning":"Floor 9 · Operations";
  const floorShort=`Floor ${activeFloor}`;
- const leftMeta=`${rows} rows · ${leftTables} meja per rows · ${perFace*2} seats per desk`;
- const rightMeta=`${rows} rows · ${rightTables} meja per rows · ${perFace*2} seats per desk`;
+ const leftMeta=is8?"9 rows · 3 desks in every row · 6 seats per desk":`${rows} rows · ${leftTables} desks per row · ${perFace*2} seats per desk`;
+ const rightMeta=is8?"Rows 1–5: 2 desks · Rows 6–9: 3 desks · 6 seats per desk":`${rows} rows · ${rightTables} desks per row · ${perFace*2} seats per desk`;
  // Keep the floor selector, identity banner, capacity and all summary labels in sync.
  const floor9Option=$("activeFloorSelect")?.querySelector('option[value="9"]');
  const floor8Option=$("activeFloorSelect")?.querySelector('option[value="8"]');
@@ -2749,7 +2774,7 @@ function updateFloorDisplay(){
  if(floor8Option)floor8Option.textContent=`Floor 8 · Planning · ${floor8SeatList(c).length} seats`;
  $("activeFloorLabel").textContent=floorName;
  $("activeFloorDescription").textContent=is8
-  ? `Current Floor 8 capacity: ${TOTAL} seats · ${rows} rows · ${leftTables} desks on the left · ${rightTables} desks on the right. The layout is still flexible and its data is separate from Floor 9.`
+  ? `Current Floor 8 capacity: ${TOTAL} seats · 9 rows · Left: 3 desks per row · Right: 2 desks in rows 1–5 and 3 desks in rows 6–9. Floor 8 data is separate from Floor 9.`
   : `Fixed Floor 9 capacity is ${TOTAL} seats. Floor 9 operational data is separate from the Floor 8 planning layout.`;
  $("floorModeBadge").textContent=is8?"PLANNING":"OPERATIONS";
  $("floorModeBadge").classList.toggle("planning",is8);
@@ -2765,20 +2790,20 @@ function updateFloorDisplay(){
   ? `Floor 8 · Planning: enter employee names in available seats. Entered names are counted as present for the selected date and shift. Capacity follows the Floor 8 layout configuration.`
   : `Floor 9 · Operations: enter employee names in available seats. Entered names are counted as present for the selected date and shift. Capacity remains 240 seats.`;
  $("floorCarryForwardHint").innerHTML=`<b>Copy daily layout — ${floorName}:</b> If the selected date and shift have no data, the app copies names, platforms, and seat positions from the previous calendar date on the same floor. Floor 8 and Floor 9 data remain separate.`;
- $("leftSideTitle").textContent=`LEFT SIDE · ${leftTables} DESKS`;
+ $("leftSideTitle").textContent=is8?"LEFT SIDE · 3 DESKS PER ROW":`LEFT SIDE · ${leftTables} DESKS`;
  $("leftSideCount").textContent=`${leftTotal} seats`;
  $("leftSideMeta").textContent=leftMeta;
- $("rightSideTitle").textContent=`RIGHT SIDE · ${rightTables} DESKS`;
+ $("rightSideTitle").textContent=is8?"RIGHT SIDE · 2–3 DESKS PER ROW":`RIGHT SIDE · ${rightTables} DESKS`;
  $("rightSideCount").textContent=`${rightTotal} seats`;
  $("rightSideMeta").textContent=rightMeta;
- $("bulkLeftMeta").textContent=`${leftTotal} seats · ${leftTables} meja`;
- $("bulkRightMeta").textContent=`${rightTotal} seats · ${rightTables} meja`;
+ $("bulkLeftMeta").textContent=is8?`${leftTotal} seats · 3 desks per row`:`${leftTotal} seats · ${leftTables} desks`;
+ $("bulkRightMeta").textContent=is8?`${rightTotal} seats · 2 desks (rows 1–5), 3 desks (rows 6–9)`:`${rightTotal} seats · ${rightTables} desks`;
  $("bulkLeftTitle").textContent=is8?"LEFT SIDE · LANTAI 8":"LEFT SIDE";
  $("bulkRightTitle").textContent=is8?"RIGHT SIDE · LANTAI 8":"RIGHT SIDE";
  $("platformMapDescription").textContent=`Seat mapping for ${floorShort} · ${TOTAL} seats. The Left Side and Right Side have separate lists. Mapping follows the currently selected date and shift.`;
- $("platformMapLeftMeta").textContent=`${leftTotal} seats · ${leftTables} meja per baris`;
+ $("platformMapLeftMeta").textContent=is8?`${leftTotal} seats · 3 desks per row`:`${leftTotal} seats · ${leftTables} desks per row`;
  $("platformMapLeftCount").textContent=`${leftTotal} seats`;
- $("platformMapRightMeta").textContent=`${rightTotal} seats · ${rightTables} meja per baris`;
+ $("platformMapRightMeta").textContent=is8?`${rightTotal} seats · 2 desks (rows 1–5), 3 desks (rows 6–9)`:`${rightTotal} seats · ${rightTables} desks per row`;
  $("platformMapRightCount").textContent=`${rightTotal} seats`;
  $("dashFloorLabel").textContent=floorShort;
  $("dashTotalSeats").textContent=TOTAL;
@@ -3111,6 +3136,8 @@ function previousCalendarDate(dateText){
  return d.toISOString().slice(0,10);
 }
 async function loadAssignments(){
+ // Always load from the permanent key. A calendar-date change must never reset saved assignments.
+
  const loadSequence=++assignmentLoadSequence;
  const date=HARMONY_FIXED_LAYOUT_DATE,shift=$("workShift").value;
  $("workDate").value=HARMONY_FIXED_LAYOUT_DATE;
@@ -3251,7 +3278,7 @@ function renderSeats(side,tableCount){
  const target=$(side==="L"?"leftRows":"rightRows");
  const is8=activeFloor==="8",config=is8?floor8Config:null;
  const rowCount=is8?config.depthRows:8;
- const deskCount=is8?(side==="L"?config.leftTables:config.rightTables):tableCount;
+ const deskCount=is8?floor8TableCount(side,1,config):tableCount;
  const perFace=is8?config.seatsPerFace:3;
  const topPcs=Array.from({length:perFace},(_,i)=>i+1);
  const bottomPcs=Array.from({length:perFace},(_,i)=>perFace*2-i);
@@ -3260,7 +3287,8 @@ function renderSeats(side,tableCount){
   // Visual row order is reversed: ROW 1 is physically at the bottom.
   // Seat codes remain tied to their original row numbers, so saved assignments are preserved.
   const r=rowCount-ri;
-  const desks=Array.from({length:deskCount},(_,ti)=>{
+  const rowDeskCount=is8?floor8TableCount(side,r,config):deskCount;
+  const desks=Array.from({length:rowDeskCount},(_,ti)=>{
    const t=ti+1;
    const makeSeat=pc=>{
     const id=seatCode(r,t,pc),v=assignments[id]||{};
@@ -3270,13 +3298,13 @@ function renderSeats(side,tableCount){
      <textarea data-field="employee_name" rows="2" placeholder="Employee name" ${canEditSeats()?"":"disabled"}>${escapeHtml(v.employee_name||"")}</textarea>
     </div>`;
    };
-   const deskLabel = deskCount - t + 1;
+   const deskLabel = rowDeskCount - t + 1;
 return `<div class="desk"><div class="desk-title">Desk ${side==="L"?"Kiri":"Kanan"} ${deskLabel}</div><div class="facing">
     <div class="face-label">TOP ROW</div><div class="seats" style="grid-template-columns:repeat(${perFace},minmax(155px,1fr))">${topPcs.map(makeSeat).join("")}</div>
     <div class="divider"></div><div class="face-label">BOTTOM ROW</div><div class="seats" style="grid-template-columns:repeat(${perFace},minmax(155px,1fr))">${bottomPcs.map(makeSeat).join("")}</div>
    </div></div>`;
   }).join("");
-  return `<div class="row-seats"><div class="row-label">ROW ${r}</div><div class="desk-grid ${side==="R"?"right":""}" style="grid-template-columns:repeat(${deskCount},minmax(525px,1fr))">${desks}</div></div>`;
+  return `<div class="row-seats"><div class="row-label">ROW ${r}</div><div class="desk-grid ${side==="R"?"right":""}" style="grid-template-columns:repeat(${rowDeskCount},minmax(525px,1fr))">${desks}</div></div>`;
  }).join("");
  target.querySelectorAll("[data-seat]").forEach(card=>applyPlatformColor(card,assignments[card.dataset.seat]?.platform||""));
  target.querySelectorAll("[data-seat] [data-field]").forEach(el=>{
@@ -3463,19 +3491,19 @@ document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
 });
 // Floor selection and Lantai 8 planning controls.
 $("activeFloorSelect").addEventListener("change",e=>setActiveFloor(e.target.value));
-["f8DepthRows","f8LeftTables","f8RightTables","f8SeatsPerFace"].forEach(id=>$(id).addEventListener("input",updateFloor8CapacityPreview));
+["f8DepthRows","f8LeftTables","f8RightTables","f8RightLateTables","f8SeatsPerFace"].forEach(id=>{const el=$(id);if(el)el.addEventListener("input",updateFloor8CapacityPreview)});
 function previewFloor8Plan(){
  const c=readFloor8Inputs();
  floor8Config=c;refreshActiveSeatList();updateFloorDisplay();
  if(activeFloor==="8"){
   renderSeats("L",c.leftTables);renderSeats("R",c.rightTables);updateStats();renderBulkPlatformOptions();updateBulkSummary();
  }
- const left=c.depthRows*c.leftTables*c.seatsPerFace*2,right=c.depthRows*c.rightTables*c.seatsPerFace*2;
- $("floor8PlanStatus").textContent=`Layout preview: ${left+right} seats · Left Side ${left} seats · Right Side ${right} seats. This arrangement has not been saved online. Click Save Floor 8 Layout to apply it.`;
+ const left=162,right=132;
+ $("floor8PlanStatus").textContent=`Layout preview: ${left+right} seats · Left Side ${left} seats (9 rows × 3 desks) · Right Side ${right} seats (2 desks in rows 1–5, 3 desks in rows 6–9). This arrangement has not been saved online. Click Save Floor 8 Layout to apply it.`;
 }
 $("previewFloor8Plan").onclick=previewFloor8Plan;
 $("saveFloor8Plan").onclick=saveFloor8Plan;
-$("resetFloor8Plan").onclick=()=>{if(!confirm("Restore the Floor 8 default example: 5 rows, 1 desk on the left, 1 desk on the right (2 desks across), 3 seats above and 3 seats below each desk?"))return;floor8Config={...FLOOR8_DEFAULT};syncFloor8Inputs();previewFloor8Plan();};
+$("resetFloor8Plan").onclick=()=>{if(!confirm("Restore the requested Floor 8 layout: 9 rows; left side 3 desks in every row; right side 2 desks in rows 1–5 and 3 desks in rows 6–9; 6 seats per desk?"))return;floor8Config={...FLOOR8_DEFAULT};syncFloor8Inputs();previewFloor8Plan();};
 $("singleEntryMode").onclick=()=>setEntryMode("single");
 $("bulkEntryMode").onclick=()=>setEntryMode("bulk");
 ["L","R"].forEach(side=>{
