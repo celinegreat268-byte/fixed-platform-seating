@@ -2394,7 +2394,7 @@ table td{color:#344247!important}
   <button data-tab="userHelpPanel">User & access</button>
  </div>
  <div class="panel floor-switcher no-print">
-  <div class="field"><label for="activeFloorSelect">Select floor</label><select id="activeFloorSelect"><option value="9">Floor 9 · Operations · 240 seats</option><option value="8">Floor 8 · Planning · flexible layout</option></select></div>
+  <div class="field"><label for="activeFloorSelect">Select floor</label><select id="activeFloorSelect"><option value="9">Floor 9 · Operations · 240 seats</option><option value="8">Floor 8 · Fixed seating layout</option></select></div>
   <div class="floor-switcher-copy"><div id="activeFloorLabel" class="floor-active-label">Floor 9 · Operations</div><div id="activeFloorDescription" class="muted">Fixed layout with 240 seats. Floor 9 data remains unchanged when you open Floor 8.</div></div>
   <span id="floorModeBadge" class="floor-mode-badge">OPERATIONS</span>
  </div>
@@ -2419,21 +2419,6 @@ table td{color:#344247!important}
    </div>
    <p id="floorAttendanceHint" class="muted">Floor 9 · Operations: enter employee names in available seats. Any entered name is automatically counted as present for the selected date and shift.</p>
    <p id="floorCarryForwardHint" class="muted" style="margin-top:6px"><b>Copy daily layout — Floor 9:</b> If the selected date and shift have no data, the app will copy names, platforms, and seat positions from the previous calendar date for the same shift and floor. Floor 8 and Floor 9 data remain separate.</p>
-   <div id="floor8Planner" class="floor8-planner hidden no-print">
-    <div class="toolbar" style="justify-content:space-between;align-items:center"><div><div class="floor8-planning-tag">Planning · Not final</div><h3>Configure desk layout — Floor 8</h3><p class="muted" style="margin:0">Floor 8 uses the fixed 9-row arrangement: 3 desks on every left-side row; 2 desks on right-side rows 1–5 and 3 desks on rows 6–9.</p></div><span class="status">Flexible configuration</span></div>
-    <div class="floor8-config-grid">
-     <div class="field"><label for="f8DepthRows">Rows deep</label><input id="f8DepthRows" type="number" value="9" readonly></div>
-     <div class="field"><label for="f8LeftTables">Desks per row — Left Side</label><input id="f8LeftTables" type="number" value="3" readonly></div>
-     <div class="field"><label for="f8RightTables">Desks — Right Side (Rows 1–5)</label><input id="f8RightTables" type="number" value="2" readonly></div>
-     <div class="field"><label for="f8RightLateTables">Desks — Right Side (Rows 6–9)</label><input id="f8RightLateTables" type="number" value="3" readonly></div>
-     <div class="field"><label for="f8SeatsPerFace">Seats per side of desk (top/bottom)</label><input id="f8SeatsPerFace" type="number" value="3" readonly></div>
-     <div class="field"><label>Seats per desk</label><input id="f8SeatsPerDeskTotal" value="6 seats (3 top + 3 bottom)" readonly></div>
-    </div>
-    <div class="floor8-capacity"><span>Estimated total capacity — Floor 8:</span><b id="f8CapacityValue">294 seats</b><span class="muted" id="f8CapacityBreakdown">Left side 162 · Right side 132</span></div>
-    <div class="floor8-plan-actions"><button id="previewFloor8Plan" type="button">Update layout preview</button><button id="saveFloor8Plan" type="button" class="primary">Save Floor 8 layout</button><button id="resetFloor8Plan" type="button">Restore default example</button></div>
-    <p id="floor8PlanStatus" class="floor8-plan-status" aria-live="polite">Floor 8 layout: 294 seats · Left side 162 · Right side 132 · 6 seats per desk.</p>
-    <p class="muted" style="margin:6px 0 0">Floor 8 layout settings are saved online. Floor 8 seats use separate codes, so they do not mix with the 240 seats on Floor 9.</p>
-   </div>
    <div class="entry-mode no-print">
     <strong style="font-size:13px">How to enter names:</strong>
     <button id="singleEntryMode" class="active" type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;">One by one</button>
@@ -2638,7 +2623,7 @@ const today=()=>new Date().toLocaleDateString("en-CA");
 // Do not add daily reset, date-based reset, midnight cleanup, or automatic data-clearing logic.
 const HARMONY_FIXED_LAYOUT_DATE="1900-01-02";
 $("workDate").value=HARMONY_FIXED_LAYOUT_DATE;$("dashDate").value=today();
-const FLOOR8_DEFAULT={depthRows:9,leftTables:3,rightTablesFirstFive:2,rightTablesLastFour:3,seatsPerFace:3};
+const FLOOR8_DEFAULT=Object.freeze({depthRows:9,leftTables:3,rightTablesFirstFive:2,rightTablesLastFour:3,seatsPerFace:3});
 const FLOOR8_META_DATE="1900-01-01", FLOOR8_META_SHIFT="Pagi", FLOOR8_META_CODE="__FLOOR8_LAYOUT_CONFIG_V1__";
 let floor8Config={...FLOOR8_DEFAULT};
 let floor8SavedConfig={...FLOOR8_DEFAULT};
@@ -2763,7 +2748,7 @@ function updateFloorDisplay(){
  const leftTables=is8?3:3,rightTables=is8?3:2;
  const leftTotal=is8?162:rows*leftTables*perFace*2;
  const rightTotal=is8?132:rows*rightTables*perFace*2;
- const floorName=is8?"Floor 8 · Planning":"Floor 9 · Operations";
+ const floorName=is8?"Floor 8 · Fixed Layout":"Floor 9 · Operations";
  const floorShort=`Floor ${activeFloor}`;
  const leftMeta=is8?"9 rows · 3 desks in every row · 6 seats per desk":`${rows} rows · ${leftTables} desks per row · ${perFace*2} seats per desk`;
  const rightMeta=is8?"Rows 1–5: 2 desks · Rows 6–9: 3 desks · 6 seats per desk":`${rows} rows · ${rightTables} desks per row · ${perFace*2} seats per desk`;
@@ -2771,14 +2756,13 @@ function updateFloorDisplay(){
  const floor9Option=$("activeFloorSelect")?.querySelector('option[value="9"]');
  const floor8Option=$("activeFloorSelect")?.querySelector('option[value="8"]');
  if(floor9Option)floor9Option.textContent=`Floor 9 · Operations · ${floor9Seats.length} seats`;
- if(floor8Option)floor8Option.textContent=`Floor 8 · Planning · ${floor8SeatList(c).length} seats`;
+ if(floor8Option)floor8Option.textContent=`Floor 8 · Fixed Layout · ${floor8SeatList(c).length} seats`;
  $("activeFloorLabel").textContent=floorName;
  $("activeFloorDescription").textContent=is8
-  ? `Current Floor 8 capacity: ${TOTAL} seats · 9 rows · Left: 3 desks per row · Right: 2 desks in rows 1–5 and 3 desks in rows 6–9. Floor 8 data is separate from Floor 9.`
+  ? `Fixed Floor 8 layout: ${TOTAL} seats · 9 rows · Left: 3 desks per row · Right: 2 desks in rows 1–5 and 3 desks in rows 6–9 · 6 seats per desk. Floor 8 data is separate from Floor 9.`
   : `Fixed Floor 9 capacity is ${TOTAL} seats. Floor 9 operational data is separate from the Floor 8 planning layout.`;
- $("floorModeBadge").textContent=is8?"PLANNING":"OPERATIONS";
+ $("floorModeBadge").textContent=is8?"FIXED LAYOUT":"OPERATIONS";
  $("floorModeBadge").classList.toggle("planning",is8);
- $("floor8Planner").classList.toggle("hidden",!is8);
  $("totalCapacity").textContent=TOTAL;
  $("headerFloorSeatSummary").textContent=`${TOTAL} seats · ${floorName} · Employee database · Attendance dashboard`;
  $("totalCapacityLabel").textContent=`Total kapasitas — ${floorShort}`;
@@ -2787,7 +2771,7 @@ function updateFloorDisplay(){
  $("platformCountLabel").textContent=`Assigned platforms — ${floorShort}`;
  $("platformKindsLabel").textContent=`Different platforms — ${floorShort}`;
  $("floorAttendanceHint").textContent=is8
-  ? `Floor 8 · Planning: enter employee names in available seats. Entered names are counted as present for the selected date and shift. Capacity follows the Floor 8 layout configuration.`
+  ? `Floor 8 · Fixed Layout: enter employee names in available seats. Entered names are counted as present for the selected date and shift. Capacity follows the Floor 8 layout configuration.`
   : `Floor 9 · Operations: enter employee names in available seats. Entered names are counted as present for the selected date and shift. Capacity remains 240 seats.`;
  $("floorCarryForwardHint").innerHTML=`<b>Copy daily layout — ${floorName}:</b> If the selected date and shift have no data, the app copies names, platforms, and seat positions from the previous calendar date on the same floor. Floor 8 and Floor 9 data remain separate.`;
  $("leftSideTitle").textContent=is8?"LEFT SIDE · 3 DESKS PER ROW":`LEFT SIDE · ${leftTables} DESKS`;
@@ -2917,7 +2901,6 @@ function applyPermissions(){
  if(dashboardTab)dashboardTab.classList.remove("hidden");
  if(employeeTab)employeeTab.classList.remove("hidden");
  if(accessTab)accessTab.classList.toggle("hidden",!canManageUsers());
- ["f8DepthRows","f8LeftTables","f8RightTables","f8SeatsPerFace","previewFloor8Plan","saveFloor8Plan","resetFloor8Plan"].forEach(id=>{const el=$(id);if(el)el.disabled=!canAdmin()});
  const roleSelect=$("newUserRole");
  if(roleSelect){
   if(currentRole==="expat"){
@@ -3489,21 +3472,8 @@ document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
  if(b.dataset.tab==="dashboardPanel")dashboard();
  if(b.dataset.tab==="platformPanel")refreshPlatformTools();
 });
-// Floor selection and Lantai 8 planning controls.
+// Floor selection only. Floor 8 now uses the fixed approved layout; no planning controls.
 $("activeFloorSelect").addEventListener("change",e=>setActiveFloor(e.target.value));
-["f8DepthRows","f8LeftTables","f8RightTables","f8RightLateTables","f8SeatsPerFace"].forEach(id=>{const el=$(id);if(el)el.addEventListener("input",updateFloor8CapacityPreview)});
-function previewFloor8Plan(){
- const c=readFloor8Inputs();
- floor8Config=c;refreshActiveSeatList();updateFloorDisplay();
- if(activeFloor==="8"){
-  renderSeats("L",c.leftTables);renderSeats("R",c.rightTables);updateStats();renderBulkPlatformOptions();updateBulkSummary();
- }
- const left=162,right=132;
- $("floor8PlanStatus").textContent=`Layout preview: ${left+right} seats · Left Side ${left} seats (9 rows × 3 desks) · Right Side ${right} seats (2 desks in rows 1–5, 3 desks in rows 6–9). This arrangement has not been saved online. Click Save Floor 8 Layout to apply it.`;
-}
-$("previewFloor8Plan").onclick=previewFloor8Plan;
-$("saveFloor8Plan").onclick=saveFloor8Plan;
-$("resetFloor8Plan").onclick=()=>{if(!confirm("Restore the requested Floor 8 layout: 9 rows; left side 3 desks in every row; right side 2 desks in rows 1–5 and 3 desks in rows 6–9; 6 seats per desk?"))return;floor8Config={...FLOOR8_DEFAULT};syncFloor8Inputs();previewFloor8Plan();};
 $("singleEntryMode").onclick=()=>setEntryMode("single");
 $("bulkEntryMode").onclick=()=>setEntryMode("bulk");
 ["L","R"].forEach(side=>{
