@@ -2744,6 +2744,7 @@ async function saveFloor8Plan(){
 }
 function updateFloorDisplay(){
  const is8=activeFloor==="8",c=floor8Config;
+ $("seatingPanel").classList.toggle("floor8-wide-right",is8);
  const leftTables=is8?c.leftTables:3,rightTables=is8?c.rightTables:2,rows=is8?c.depthRows:8,perFace=is8?c.seatsPerFace:3;
  const leftTotal=rows*leftTables*perFace*2,rightDeskTotal=is8?Array.from({length:rows},(_,i)=>i+1<=5?2:3).reduce((a,b)=>a+b,0):rows*rightTables,rightTotal=rightDeskTotal*perFace*2;
  const floorName=is8?"Lantai 8 · Perencanaan":"Lantai 9 · Operasional";
@@ -4890,6 +4891,25 @@ html body #appScreen #seatingPanel .layout-wrap::before {
 #harmonyPdfExportStage, #harmonyPdfExportStage * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
 #harmonyPdfExportStage .seat, #harmonyPdfExportStage .desk, #harmonyPdfExportStage .side-card { break-inside:avoid !important; }
 </style>
+
+<style id="floor8-right-spacing-only-v1">
+/* Floor 8 only: give its right side the same width as the left so three desks
+   have clear gaps and do not overlap. Floor 9 keeps its original dimensions. */
+#seatingPanel.floor8-wide-right .layout-wrap {
+  grid-template-columns:1880px 52px 1880px !important;
+  width:3840px !important; min-width:3840px !important;
+}
+@media print {
+  #seatingPanel.floor8-wide-right .layout-wrap {
+    grid-template-columns:1880px 52px 1880px !important;
+    width:3840px !important; min-width:3840px !important;
+  }
+}
+#harmonyPdfExportStage.floor8-wide-right .layout-wrap {
+  grid-template-columns:1880px 52px 1880px !important;
+  width:3840px !important; min-width:3840px !important;
+}
+</style>
 <script id="harmony-pdf-export-handler-v3">
 (function(){
   const button=document.getElementById('savePdfBtn');
@@ -4916,8 +4936,10 @@ html body #appScreen #seatingPanel .layout-wrap::before {
     try{
       stage=document.createElement('div');
       stage.id='harmonyPdfExportStage';
-      stage.style.width='3268px';
-      stage.style.minWidth='3268px';
+      const isFloor8=panel.classList.contains('floor8-wide-right');
+      stage.classList.toggle('floor8-wide-right',isFloor8);
+      stage.style.width=isFloor8?'3868px':'3268px';
+      stage.style.minWidth=isFloor8?'3868px':'3268px';
       stage.style.maxWidth='none';
       stage.style.height='auto';
       stage.style.overflow='visible';
