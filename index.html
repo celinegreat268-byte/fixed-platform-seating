@@ -2420,7 +2420,7 @@ table td{color:#344247!important}
    <div id="floor8Planner" class="floor8-planner hidden no-print">
     <div class="toolbar" style="justify-content:space-between;align-items:center"><div><div class="floor8-planning-tag">Planning · Belum final</div><h3>Atur pemetaan meja — Lantai 8</h3><p class="muted" style="margin:0">Masukkan ukuran sementara. Denah akan dibuat otomatis dan bisa diubah lagi ketika ukuran lantai sudah pasti.</p></div><span class="status">Konfigurasi fleksibel</span></div>
     <div class="floor8-config-grid">
-     <div class="field"><label for="f8DepthRows">Baris ke belakang</label><input id="f8DepthRows" type="number" min="1" max="30" step="1" value="5"></div>
+     <div class="field"><label for="f8DepthRows">Baris ke belakang</label><input id="f8DepthRows" type="number" min="9" max="30" step="1" value="9"></div>
      <div class="field"><label for="f8LeftTables">Meja berjajar — Sisi Kiri</label><input id="f8LeftTables" type="number" min="1" max="10" step="1" value="1"></div>
      <div class="field"><label for="f8RightTables">Meja berjajar — Sisi Kanan</label><input id="f8RightTables" type="number" min="1" max="10" step="1" value="1"></div>
      <div class="field"><label for="f8SeatsPerFace">Kursi per sisi meja (atas/bawah)</label><input id="f8SeatsPerFace" type="number" min="1" max="8" step="1" value="3"></div>
@@ -2428,7 +2428,7 @@ table td{color:#344247!important}
     </div>
     <div class="floor8-capacity"><span>Perkiraan total kapasitas Lantai 8:</span><b id="f8CapacityValue">150 kursi</b><span class="muted" id="f8CapacityBreakdown">Sisi kiri 90 · Sisi kanan 60</span></div>
     <div class="floor8-plan-actions"><button id="previewFloor8Plan" type="button">Perbarui preview denah</button><button id="saveFloor8Plan" type="button" class="primary">Simpan denah Lantai 8</button><button id="resetFloor8Plan" type="button">Kembalikan contoh awal</button></div>
-    <p id="floor8PlanStatus" class="floor8-plan-status" aria-live="polite">Contoh awal: 1 meja sisi kiri + 1 meja sisi kanan (2 meja melintang), 5 baris ke belakang, 3 kursi atas dan 3 kursi bawah per meja.</p>
+    <p id="floor8PlanStatus" class="floor8-plan-status" aria-live="polite">Denah Lantai 8: sisi kanan baris 1–5 masing-masing 2 meja sejajar; baris 6–9 masing-masing 3 meja sejajar. Total 9 baris.</p>
     <p class="muted" style="margin:6px 0 0">Pengaturan denah Lantai 8 tersimpan online. Kursi Lantai 8 menggunakan kode tersendiri, sehingga tidak bercampur dengan 240 kursi Lantai 9.</p>
    </div>
    <div class="entry-mode no-print">
@@ -2628,7 +2628,7 @@ const today=()=>new Date().toLocaleDateString("en-CA");
 // Existing dated records are preserved; the first load migrates the latest saved seat values per shift.
 const HARMONY_FIXED_LAYOUT_DATE="1900-01-02";
 $("workDate").value=HARMONY_FIXED_LAYOUT_DATE;$("dashDate").value=today();
-const FLOOR8_DEFAULT={depthRows:5,leftTables:1,rightTables:1,seatsPerFace:3};
+const FLOOR8_DEFAULT={depthRows:9,leftTables:1,rightTables:1,seatsPerFace:3};
 const FLOOR8_META_DATE="1900-01-01", FLOOR8_META_SHIFT="Pagi", FLOOR8_META_CODE="__FLOOR8_LAYOUT_CONFIG_V1__";
 let floor8Config={...FLOOR8_DEFAULT};
 let floor8SavedConfig={...FLOOR8_DEFAULT};
@@ -2687,6 +2687,10 @@ async function loadFloor8Config(){
   floor8SavedConfig={...floor8Config};
   console.warn("Konfigurasi Lantai 8 menggunakan contoh lokal:",error);
  }
+ // The requested right side has nine rows. Preserve the other saved settings and existing seat records.
+ if(floor8Config.depthRows<9)floor8Config.depthRows=9;
+ floor8SavedConfig={...floor8Config};
+ localStorage.setItem("fps_floor8_layout_v1",JSON.stringify(floor8Config));
  refreshActiveSeatList();syncFloor8Inputs();updateFloorDisplay();
 }
 function syncFloor8Inputs(){
@@ -2741,11 +2745,11 @@ async function saveFloor8Plan(){
 function updateFloorDisplay(){
  const is8=activeFloor==="8",c=floor8Config;
  const leftTables=is8?c.leftTables:3,rightTables=is8?c.rightTables:2,rows=is8?c.depthRows:8,perFace=is8?c.seatsPerFace:3;
- const leftTotal=rows*leftTables*perFace*2,rightTotal=rows*rightTables*perFace*2;
+ const leftTotal=rows*leftTables*perFace*2,rightDeskTotal=is8?Array.from({length:rows},(_,i)=>i+1<=5?2:3).reduce((a,b)=>a+b,0):rows*rightTables,rightTotal=rightDeskTotal*perFace*2;
  const floorName=is8?"Lantai 8 · Perencanaan":"Lantai 9 · Operasional";
  const floorShort=`Lantai ${activeFloor}`;
  const leftMeta=`${rows} baris · ${leftTables} meja per baris · ${perFace*2} kursi per meja`;
- const rightMeta=`${rows} baris · ${rightTables} meja per baris · ${perFace*2} kursi per meja`;
+ const rightMeta=is8?`${rows} baris · 2 meja pada baris 1–5, 3 meja pada baris 6–9 · ${perFace*2} kursi per meja`:`${rows} baris · ${rightTables} meja per baris · ${perFace*2} kursi per meja`;
  // Keep the floor selector, identity banner, capacity and all summary labels in sync.
  const floor9Option=$("activeFloorSelect")?.querySelector('option[value="9"]');
  const floor8Option=$("activeFloorSelect")?.querySelector('option[value="8"]');
@@ -2772,17 +2776,17 @@ function updateFloorDisplay(){
  $("leftSideTitle").textContent=`SISI KIRI · ${leftTables} MEJA`;
  $("leftSideCount").textContent=`${leftTotal} kursi`;
  $("leftSideMeta").textContent=leftMeta;
- $("rightSideTitle").textContent=`SISI KANAN · ${rightTables} MEJA`;
+ $("rightSideTitle").textContent=is8?"SISI KANAN · 2 / 3 MEJA PER BARIS":`SISI KANAN · ${rightTables} MEJA`;
  $("rightSideCount").textContent=`${rightTotal} kursi`;
  $("rightSideMeta").textContent=rightMeta;
  $("bulkLeftMeta").textContent=`${leftTotal} kursi · ${leftTables} meja`;
- $("bulkRightMeta").textContent=`${rightTotal} kursi · ${rightTables} meja`;
+ $("bulkRightMeta").textContent=is8?`${rightTotal} kursi · 2 meja pada baris 1–5, 3 meja pada baris 6–9`:`${rightTotal} kursi · ${rightTables} meja`;
  $("bulkLeftTitle").textContent=is8?"SISI KIRI · LANTAI 8":"SISI KIRI";
  $("bulkRightTitle").textContent=is8?"SISI KANAN · LANTAI 8":"SISI KANAN";
  $("platformMapDescription").textContent=`Pemetaan kursi untuk ${floorShort} · ${TOTAL} kursi. Sisi Kiri dan Sisi Kanan memiliki daftar terpisah. Pemetaan mengikuti tanggal dan shift yang sedang dipilih.`;
  $("platformMapLeftMeta").textContent=`${leftTotal} kursi · ${leftTables} meja per baris`;
  $("platformMapLeftCount").textContent=`${leftTotal} kursi`;
- $("platformMapRightMeta").textContent=`${rightTotal} kursi · ${rightTables} meja per baris`;
+ $("platformMapRightMeta").textContent=is8?`${rightTotal} kursi · 2 meja pada baris 1–5, 3 meja pada baris 6–9`:`${rightTotal} kursi · ${rightTables} meja per baris`;
  $("platformMapRightCount").textContent=`${rightTotal} kursi`;
  $("dashFloorLabel").textContent=floorShort;
  $("dashTotalSeats").textContent=TOTAL;
@@ -3480,7 +3484,7 @@ function previewFloor8Plan(){
 }
 $("previewFloor8Plan").onclick=previewFloor8Plan;
 $("saveFloor8Plan").onclick=saveFloor8Plan;
-$("resetFloor8Plan").onclick=()=>{if(!confirm("Kembalikan contoh awal Lantai 8: 5 baris, 1 meja kiri, 1 meja kanan (2 meja melintang), 3 kursi atas dan 3 kursi bawah per meja?"))return;floor8Config={...FLOOR8_DEFAULT};syncFloor8Inputs();previewFloor8Plan();};
+$("resetFloor8Plan").onclick=()=>{if(!confirm("Kembalikan denah awal Lantai 8: 9 baris; sisi kanan 2 meja sejajar pada baris 1–5 dan 3 meja sejajar pada baris 6–9?"))return;floor8Config={...FLOOR8_DEFAULT};syncFloor8Inputs();previewFloor8Plan();};
 $("singleEntryMode").onclick=()=>setEntryMode("single");
 $("bulkEntryMode").onclick=()=>setEntryMode("bulk");
 ["L","R"].forEach(side=>{
