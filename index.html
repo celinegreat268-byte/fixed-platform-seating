@@ -3286,7 +3286,7 @@ return `<div class="desk"><div class="desk-title">Meja ${side==="L"?"Kiri":"Kana
     <div class="divider"></div><div class="face-label">BARIS BAWAH</div><div class="seats" style="grid-template-columns:repeat(${perFace},minmax(155px,1fr))">${bottomPcs.map(makeSeat).join("")}</div>
    </div></div>`;
   }).join("");
-  return `<div class="row-seats"><div class="row-label">BARIS ${r}</div><div class="desk-grid ${side==="R"?"right":""}" style="grid-template-columns:repeat(${deskCount},minmax(${is8&&side==="R"?"0px":"525px"},1fr))!important">${desks}</div></div>`;
+  return `<div class="row-seats"><div class="row-label">BARIS ${r}</div><div class="desk-grid ${side==="R"?"right":""}" style="grid-template-columns:repeat(${deskCount},minmax(525px,1fr))!important">${desks}</div></div>`;
  }).join("");
  target.querySelectorAll("[data-seat]").forEach(card=>applyPlatformColor(card,assignments[card.dataset.seat]?.platform||""));
  target.querySelectorAll("[data-seat] [data-field]").forEach(el=>{
@@ -4894,7 +4894,7 @@ html body #appScreen #seatingPanel .layout-wrap::before {
 
 
 <style id="floor8-right-spacing-only-v1">
-/* FLOOR 8 ONLY — keep Floor 9 unchanged */
+/* FLOOR 8 ONLY: keep desk and seat dimensions unchanged; widen the right panel layout. */
 #seatingPanel.floor8-wide-right .layout-wrap {
   grid-template-columns: 1880px 52px 1880px !important;
   width: 3840px !important;
@@ -4902,36 +4902,43 @@ html body #appScreen #seatingPanel .layout-wrap::before {
   max-width: none !important;
   gap: 14px !important;
 }
-
-/* Floor 8 only: keep every right-side row and desk inside the right panel. */
 #seatingPanel.floor8-wide-right .layout-wrap > .side-card:last-child {
   width: 1880px !important;
-  min-width: 0 !important;
+  min-width: 1880px !important;
+  max-width: 1880px !important;
   box-sizing: border-box !important;
 }
 #seatingPanel.floor8-wide-right .side-card:last-child .row-seats {
   grid-template-columns: 56px minmax(0, 1fr) !important;
-  min-width: 0 !important;
   width: 100% !important;
+  min-width: 0 !important;
 }
 #seatingPanel.floor8-wide-right .side-card:last-child .desk-grid.right {
   display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(3, minmax(580px, 1fr)) !important;
   width: 100% !important;
   min-width: 0 !important;
   gap: 12px !important;
 }
-#seatingPanel.floor8-wide-right .side-card:last-child .desk,
-#seatingPanel.floor8-wide-right .side-card:last-child .facing,
-#seatingPanel.floor8-wide-right .side-card:last-child .seats,
-#seatingPanel.floor8-wide-right .side-card:last-child .seat {
-  min-width: 0 !important;
-  max-width: 100% !important;
+#seatingPanel.floor8-wide-right .side-card:last-child .desk {
+  width: 100% !important;
+  min-width: 580px !important;
+  max-width: none !important;
   box-sizing: border-box !important;
 }
+#seatingPanel.floor8-wide-right .side-card:last-child .facing {
+  min-width: 0 !important;
+  max-width: none !important;
+}
 #seatingPanel.floor8-wide-right .side-card:last-child .seats {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(3, minmax(155px, 1fr)) !important;
   width: 100% !important;
+  min-width: 0 !important;
+}
+#seatingPanel.floor8-wide-right .side-card:last-child .seat {
+  min-width: 155px !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
 }
 #floor8Planner { display: none !important; }
 
@@ -4944,7 +4951,6 @@ html body #appScreen #seatingPanel .layout-wrap::before {
     gap: 14px !important;
   }
 }
-
 #harmonyPdfExportStage.floor8-wide-right .layout-wrap {
   grid-template-columns: 1880px 52px 1880px !important;
   width: 3840px !important;
@@ -4954,28 +4960,29 @@ html body #appScreen #seatingPanel .layout-wrap::before {
 }
 #harmonyPdfExportStage.floor8-wide-right .layout-wrap > .side-card:last-child {
   width: 1880px !important;
-  min-width: 0 !important;
+  min-width: 1880px !important;
+  max-width: 1880px !important;
   box-sizing: border-box !important;
 }
-#harmonyPdfExportStage.floor8-wide-right .side-card:last-child .row-seats {
-  grid-template-columns: 56px minmax(0, 1fr) !important;
-  min-width: 0 !important;
-  width: 100% !important;
-}
 #harmonyPdfExportStage.floor8-wide-right .side-card:last-child .desk-grid.right {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(580px, 1fr)) !important;
   width: 100% !important;
-  min-width: 0 !important;
+  gap: 12px !important;
 }
-#harmonyPdfExportStage.floor8-wide-right .side-card:last-child .desk,
-#harmonyPdfExportStage.floor8-wide-right .side-card:last-child .facing,
-#harmonyPdfExportStage.floor8-wide-right .side-card:last-child .seats,
-#harmonyPdfExportStage.floor8-wide-right .side-card:last-child .seat {
-  min-width: 0 !important;
-  max-width: 100% !important;
+#harmonyPdfExportStage.floor8-wide-right .side-card:last-child .desk {
+  min-width: 580px !important;
+  max-width: none !important;
   box-sizing: border-box !important;
 }
 #harmonyPdfExportStage.floor8-wide-right .side-card:last-child .seats {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(3, minmax(155px, 1fr)) !important;
+  min-width: 0 !important;
+}
+#harmonyPdfExportStage.floor8-wide-right .side-card:last-child .seat {
+  min-width: 155px !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
 }
 </style>
 
